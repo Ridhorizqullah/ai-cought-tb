@@ -1,16 +1,21 @@
 {
   "dataset": "tbscreen",
   "sumber_audio": "hgb",
+  "prevalensi_sumber": 0.7073170731707317,
   "kalibrasi": {
     "metode": "platt",
-    "a": 0.9910212170093476,
+    "a": 0.9910212170093475,
     "b": 0.8723845919866167
   },
   "aturan": {
-    "t_hijau": 0.49983669254457375,
+    "t_hijau": 0.49983669254457386,
     "t_merah": 0.7131371057754952,
-    "u_maks": 0.06429928485875847,
+    "u_maks": 0.9502739527026921,
     "min_klip": 5
   },
+  "conformal_alpha10": [
+    0.26702195769291937,
+    0.7329780423070806
+  ],
   "catatan": "Ambang fit penuh pada 123 pasien tbscreen (bukan estimasi kinerja)."
 }

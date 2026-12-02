@@ -3,7 +3,7 @@
     "pasien": "PID_110A_now_C",
     "label_sebenarnya": "non-TB",
     "skor_persen": 47.4,
-    "ketidakpastian_persen": 1.0,
+    "ketidakpastian_persen": 94.9,
     "zona": "hijau",
     "saran": "Risiko rendah. Pantau mandiri; periksa ke fasilitas kesehatan bila gejala bertahan atau memburuk.",
     "segmen_batuk": {
@@ -22,7 +22,7 @@
     "pasien": "PID_108A",
     "label_sebenarnya": "TB",
     "skor_persen": 60.8,
-    "ketidakpastian_persen": 2.0,
+    "ketidakpastian_persen": 78.3,
     "zona": "kuning",
     "saran": "Hasil belum pasti. Ulangi rekaman di tempat yang lebih tenang atau konsultasikan ke petugas kesehatan.",
     "segmen_batuk": {
@@ -41,7 +41,7 @@
     "pasien": "PID_10A",
     "label_sebenarnya": "TB",
     "skor_persen": 93.3,
-    "ketidakpastian_persen": 0.5,
+    "ketidakpastian_persen": 13.4,
     "zona": "merah",
     "saran": "Risiko tinggi. Prioritaskan tes konfirmasi (BTA/GeneXpert) di fasilitas kesehatan.",
     "segmen_batuk": {

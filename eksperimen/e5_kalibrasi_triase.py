@@ -28,9 +28,9 @@ from sklearn.model_selection import StratifiedKFold
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # akar proyek
 from evaluasi.auc import auc
 from konfigurasi.jalur import HASIL, HASIL_CSV
-from triase.aturan_zona import cari_ambang, keluaran_triase, tentukan_zona
-from triase.kalibrasi import METODE, brier, ece, kalibrasi_oof
-from triase.ketidakpastian import dari_klip
+from triase.aturan_zona import AturanZona, cari_ambang, keluaran_triase, tentukan_zona
+from triase.kalibrasi import METODE, brier, ece, kalibrasi_oof, sesuaikan_prior
+from triase.ketidakpastian import conformal_ambang, dari_keputusan
 
 warnings.filterwarnings("ignore")
 
@@ -60,7 +60,6 @@ def main():
         sumber = d7[d7.skenario == "fusi"].sort_values("auc", ascending=False).iloc[0]["sumber_audio"]
     d = pd.read_csv(os.path.join(HASIL_CSV, f"oof_fusi_{sumber}.csv"))
     y = d["y"].values.astype(int)
-    u = dari_klip(d["p_sd"].values, d["n_klip"].values)
     skor = {"audio": d["p_audio"].values, "klinis": d["p_klinis"].values, "fusi": d["p_fusi"].values}
     print(f"Dataset: {cfg.nama} | Sumber audio: {sumber} | {len(d)} pasien (TB={y.sum()})\n")
 
@@ -76,49 +75,70 @@ def main():
     print("[1] Kalibrasi (ECE 10 bin; n kecil, jadi bacalah arah, bukan selisih tipis)")
     print(kal.round(3).to_string(index=False))
 
-    # ---- 2. zona, kalibrator DAN ambang dicari strictly out-of-fold pada pasien lain (nested)
+    # ---- 2. zona, kalibrator DAN ambang + uncertainty level keputusan dicari strictly out-of-fold (nested)
     zona_baris = []
     for nama, p in skor.items():
-        z, rujuk = np.empty(len(y), dtype=object), np.zeros(len(y), bool)
+        z_tpp, r_tpp = np.empty(len(y), dtype=object), np.zeros(len(y), bool)
+        z_cp, r_cp = np.empty(len(y), dtype=object), np.zeros(len(y), bool)
+        pc_oof = np.zeros(len(y))
         for f in np.unique(lip):
             tr, te = lip != f, lip == f
             kal_f = METODE[a.metode]().fit(p[tr], y[tr])
             pc_tr, pc_te = kal_f.predict(p[tr]), kal_f.predict(p[te])
-            atr = cari_ambang(pc_tr, y[tr], u=u[tr])
-            z[te] = [tentukan_zona(pc_te[j], u[i], d["n_klip"].values[i], atr) for j, i in enumerate(np.flatnonzero(te))]
-            rujuk[te] = pc_te >= atr.t_hijau
-        m = metrik_zona(z, y)
-        # kesalahan rujukan: biner (rujuk bila skor >= t_hijau) vs 3 zona (Kuning ditunda)
-        fp_biner, fn_biner = int((rujuk & (y == 0)).sum()), int((~rujuk & (y == 1)).sum())
-        fp_merah, fn_hijau = int(((z == "merah") & (y == 0)).sum()), int(((z == "hijau") & (y == 1)).sum())
-        m.update(skor=nama, kalibrasi=a.metode, fp_biner=fp_biner, fp_merah=fp_merah,
-                 penurunan_fp_persen=100 * (1 - fp_merah / fp_biner) if fp_biner else np.nan,
-                 fn_biner=fn_biner, fn_hijau=fn_hijau, spes_biner=float((~rujuk & (y == 0)).sum() / (y == 0).sum()))
-        zona_baris.append(m)
-    zona = pd.DataFrame(zona_baris)[["skor", "kalibrasi", "persen_hijau", "persen_kuning", "persen_merah", "sens_dirujuk",
-                                     "sens_merah", "npv_hijau", "ppv_merah", "tb_di_kuning", "fp_biner", "fp_merah",
-                                     "penurunan_fp_persen", "fn_biner", "fn_hijau", "spes_biner"]]
-    print("\n[2] Triase 3 zona (ambang dari pasien lain; target sensitivitas rujukan >= 0,90)")
+            pc_oof[te] = pc_te
+            u_tr, u_te = dari_keputusan(pc_tr), dari_keputusan(pc_te)
+            atr = cari_ambang(pc_tr, y[tr], u=u_tr)
+            cp_lo, cp_hi = conformal_ambang(pc_tr, y[tr], alpha=0.10)
+            atr_cp = AturanZona(cp_lo, cp_hi)
+            for j, i in enumerate(np.flatnonzero(te)):
+                nk = d["n_klip"].values[i]
+                z_tpp[i] = tentukan_zona(pc_te[j], u_te[j], nk, atr)
+                r_tpp[i] = pc_te[j] >= atr.t_hijau
+                z_cp[i] = tentukan_zona(pc_te[j], 0.0, nk, atr_cp)
+                r_cp[i] = pc_te[j] >= atr_cp.t_hijau
+        ece_val, brier_val = ece(y, pc_oof), brier(y, pc_oof)
+        for nm_met, zz, ruj in (("tpp", z_tpp, r_tpp), ("conformal_a10", z_cp, r_cp)):
+            m = metrik_zona(zz, y)
+            fp_biner, fn_biner = int((ruj & (y == 0)).sum()), int((~ruj & (y == 1)).sum())
+            fp_merah, fn_hijau = int(((zz == "merah") & (y == 0)).sum()), int(((zz == "hijau") & (y == 1)).sum())
+            m.update(skor=nama, metode_zona=nm_met, kalibrasi=a.metode, ece=ece_val, brier=brier_val,
+                     fp_biner=fp_biner, fp_merah=fp_merah,
+                     penurunan_fp_persen=100 * (1 - fp_merah / fp_biner) if fp_biner else np.nan,
+                     fn_biner=fn_biner, fn_hijau=fn_hijau, spes_biner=float((~ruj & (y == 0)).sum() / (y == 0).sum()))
+            zona_baris.append(m)
+    zona = pd.DataFrame(zona_baris)[["skor", "metode_zona", "kalibrasi", "ece", "brier", "persen_hijau", "persen_kuning",
+                                     "persen_merah", "sens_dirujuk", "sens_merah", "npv_hijau", "ppv_merah",
+                                     "tb_di_kuning", "fp_biner", "fp_merah", "penurunan_fp_persen", "fn_biner",
+                                     "fn_hijau", "spes_biner"]]
+    print("\n[2] Triase 3 zona OOF: TPP vs Split Conformal (alpha=0.10)")
     print(zona.round(3).to_string(index=False))
 
     os.makedirs(HASIL_CSV, exist_ok=True)
     kal.to_csv(os.path.join(HASIL_CSV, "progres8_kalibrasi.csv"), index=False)
     zona.to_csv(os.path.join(HASIL_CSV, "progres8_zona.csv"), index=False)
 
-    # ---- 3. fit penuh untuk aplikasi + contoh keluaran
+    # ---- 3. fit penuh untuk aplikasi + contoh keluaran (dengan uncertainty level keputusan + prior-odds info)
     pf = skor["fusi"]
     kalib = METODE[a.metode]().fit(pf, y)
     pc = kalib.predict(pf)
-    aturan = cari_ambang(pc, y, u=u)
+    u_fusi = dari_keputusan(pc)
+    aturan = cari_ambang(pc, y, u=u_fusi)
+    cp_bawah, cp_atas = conformal_ambang(pc, y, alpha=0.10)
+    pi_src = float(y.mean())
+    pc_zambia_prior = sesuaikan_prior(pc, pi_src, 0.165)
+    print(f"\n[3] Conformal set (alpha=0.10): [{cp_bawah:.3f}, {cp_atas:.3f}] | "
+          f"Rata-rata skor setelah Prior-Odds ke prevalensi 16,5%: {pc.mean():.3f} -> {pc_zambia_prior.mean():.3f}")
     os.makedirs(os.path.join(HASIL, "android"), exist_ok=True)
     with open(os.path.join(HASIL, "android", "triase.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(dataset=cfg.nama, sumber_audio=sumber, kalibrasi=kalib.parameter(), aturan=asdict(aturan),
+        json.dump(dict(dataset=cfg.nama, sumber_audio=sumber, prevalensi_sumber=pi_src,
+                       kalibrasi=kalib.parameter(), aturan=asdict(aturan),
+                       conformal_alpha10=[cp_bawah, cp_atas],
                        catatan=f"Ambang fit penuh pada {len(y)} pasien {cfg.nama} (bukan estimasi kinerja)."), f, indent=2)
 
     contoh = {}
     from praproses_audio.baca_audio import baca_audio
     from praproses_audio.deteksi_batuk import deteksi_batuk
-    zz = np.array([tentukan_zona(pc[i], u[i], d["n_klip"].values[i], aturan) for i in range(len(y))], dtype=object)
+    zz = np.array([tentukan_zona(pc[i], u_fusi[i], d["n_klip"].values[i], aturan) for i in range(len(y))], dtype=object)
     if cfg.nama == "zambia":
         from pemuat_data.zambia import daftar_zambia
         berkas = daftar_zambia()
@@ -138,7 +158,7 @@ def main():
         pasien_id = d["grup"].iloc[i].replace(cfg.prefix_grup, "")
         _, st = deteksi_batuk(baca_audio(cari_path(d["grup"].iloc[i])), rentang=True)
         contoh[zn] = dict(pasien=pasien_id, label_sebenarnya="TB" if y[i] else "non-TB",
-                          **keluaran_triase(pc[i], u[i], d["n_klip"].values[i], aturan, st["rentang_detik"][:5]))
+                          **keluaran_triase(pc[i], u_fusi[i], d["n_klip"].values[i], aturan, st["rentang_detik"][:5]))
     contoh["tanpa_batuk"] = keluaran_triase(None, np.inf, 0, aturan)
     with open(os.path.join(HASIL, "contoh_triase.json"), "w", encoding="utf-8") as f:
         json.dump(contoh, f, indent=2, ensure_ascii=False)

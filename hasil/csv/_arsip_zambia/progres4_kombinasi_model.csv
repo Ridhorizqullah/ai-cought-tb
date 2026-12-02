@@ -1,0 +1,2 @@
+fitur,model,n_parameter,n_pasien,n_tb,auc,ci_bawah,ci_atas,sens,spes,epoch_terbaik_median,epoch,maks_klip,detik
+mel,cnn,46769,364,60,0.49978070175438594,0.4213718431678684,0.5793489720219169,0.4,0.5888157894736842,12.0,12,20,1081

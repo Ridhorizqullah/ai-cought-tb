@@ -61,7 +61,7 @@
   "fusi": {
     "koef_audio": 1.1039016171628755,
     "koef_klinis": 0.43070178072881443,
-    "intersep": -0.37552225859035193
+    "intersep": -0.375522258590352
   },
   "catatan": "Parameter fit penuh pada 364 pasien Zambia; skor audio masukan = skor out-of-fold."
 }

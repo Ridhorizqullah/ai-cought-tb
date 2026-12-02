@@ -29,12 +29,20 @@ def cari_ambang(p, y, target_sens=TARGET_SENS, target_spes=TARGET_SPES, u=None, 
 
 
 def tentukan_zona(p, u, n_klip, aturan):
-    """Satu pasien -> 'hijau' | 'kuning' | 'merah'. Tanpa klip batuk / skor kosong / terlalu tidak pasti -> kuning."""
-    if n_klip < aturan.min_klip or p is None or not np.isfinite(p) or u > aturan.u_maks:
+    """Satu pasien -> 'hijau' | 'kuning' | 'merah'.
+
+    Aturan klinis aman:
+    1. Jika klip < min_klip atau skor kosong -> 'kuning' (ulangi rekaman).
+    2. Jika p >= t_merah -> SELALU 'merah' (pasien risiko tinggi tidak boleh tertunda rujukan karena u > u_maks).
+    3. Jika u > u_maks (untuk p < t_merah) -> 'kuning' (jangan loloskan ke hijau bila ragu).
+    """
+    if n_klip < aturan.min_klip or p is None or not np.isfinite(p):
         return "kuning"
-    if p < aturan.t_hijau:
-        return "hijau"
-    return "merah" if p >= aturan.t_merah else "kuning"
+    if p >= aturan.t_merah:
+        return "merah"
+    if u > aturan.u_maks:
+        return "kuning"
+    return "hijau" if p < aturan.t_hijau else "kuning"
 
 
 def ringkas_segmen(rentang_detik):

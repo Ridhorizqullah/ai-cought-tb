@@ -57,3 +57,13 @@ def kalibrasi_oof(p, y, metode="platt", k=5, seed=1, lipatan=None):
     for tr, te in splits:
         out[te] = METODE[metode]().fit(p[tr], y[tr]).predict(p[te])
     return out
+
+
+def sesuaikan_prior(p, pi_sumber, pi_target):
+    """Prior-Odds Adjustment (Saerens dkk., 2002): sesuaikan probabilitas terkalibrasi ke prevalensi populasi target."""
+    p = np.asarray(p, float)
+    eps = 1e-6
+    pi_s = float(np.clip(pi_sumber, eps, 1 - eps))
+    pi_t = float(np.clip(pi_target, eps, 1 - eps))
+    geser = np.log((pi_t * (1.0 - pi_s)) / ((1.0 - pi_t) * pi_s))
+    return 1.0 / (1.0 + np.exp(-(logit(p) + geser)))

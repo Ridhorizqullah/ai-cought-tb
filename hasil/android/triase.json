@@ -1,0 +1,16 @@
+{
+  "dataset": "tbscreen",
+  "sumber_audio": "hgb",
+  "kalibrasi": {
+    "metode": "platt",
+    "a": 0.9910212170093476,
+    "b": 0.8723845919866167
+  },
+  "aturan": {
+    "t_hijau": 0.49983669254457375,
+    "t_merah": 0.7131371057754952,
+    "u_maks": 0.06429928485875847,
+    "min_klip": 5
+  },
+  "catatan": "Ambang fit penuh pada 123 pasien tbscreen (bukan estimasi kinerja)."
+}

@@ -1,0 +1,2 @@
+skenario,latih,uji,standardisasi,n_pasien_uji,n_tb_uji,auc,ci_bawah,ci_atas,sens,spes,n_parameter,epoch_terbaik_median
+"zambia -> zambia (CV, CNN)",zambia,zambia,global,364,60,0.5732456140350877,0.49011623018718736,0.6595541059447929,0.5666666666666667,0.4506578947368421,46769,8.0

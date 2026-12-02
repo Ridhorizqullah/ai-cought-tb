@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+scikit-learn
+joblib
+matplotlib
+torch
+onnx
+onnxruntime
+pytest
+remotezip

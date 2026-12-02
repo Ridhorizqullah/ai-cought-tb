@@ -1,0 +1,71 @@
+{
+  "hijau": {
+    "pasien": "PID_110A_now_C",
+    "label_sebenarnya": "non-TB",
+    "skor_persen": 47.4,
+    "ketidakpastian_persen": 1.0,
+    "zona": "hijau",
+    "saran": "Risiko rendah. Pantau mandiri; periksa ke fasilitas kesehatan bila gejala bertahan atau memburuk.",
+    "segmen_batuk": {
+      "n_segmen": 1,
+      "total_detik": 0.51,
+      "rentang_detik": [
+        [
+          0.26,
+          0.77
+        ]
+      ]
+    },
+    "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
+  },
+  "kuning": {
+    "pasien": "PID_108A",
+    "label_sebenarnya": "TB",
+    "skor_persen": 60.8,
+    "ketidakpastian_persen": 2.0,
+    "zona": "kuning",
+    "saran": "Hasil belum pasti. Ulangi rekaman di tempat yang lebih tenang atau konsultasikan ke petugas kesehatan.",
+    "segmen_batuk": {
+      "n_segmen": 1,
+      "total_detik": 0.73,
+      "rentang_detik": [
+        [
+          0.08,
+          0.81
+        ]
+      ]
+    },
+    "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
+  },
+  "merah": {
+    "pasien": "PID_10A",
+    "label_sebenarnya": "TB",
+    "skor_persen": 93.3,
+    "ketidakpastian_persen": 0.5,
+    "zona": "merah",
+    "saran": "Risiko tinggi. Prioritaskan tes konfirmasi (BTA/GeneXpert) di fasilitas kesehatan.",
+    "segmen_batuk": {
+      "n_segmen": 1,
+      "total_detik": 0.77,
+      "rentang_detik": [
+        [
+          0.06,
+          0.83
+        ]
+      ]
+    },
+    "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
+  },
+  "tanpa_batuk": {
+    "skor_persen": null,
+    "ketidakpastian_persen": null,
+    "zona": "kuning",
+    "saran": "Hasil belum pasti. Ulangi rekaman di tempat yang lebih tenang atau konsultasikan ke petugas kesehatan.",
+    "segmen_batuk": {
+      "n_segmen": 0,
+      "total_detik": 0,
+      "rentang_detik": []
+    },
+    "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
+  }
+}

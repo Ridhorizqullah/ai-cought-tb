@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <records>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Barata, Filipe
+          </author>
+          <author>
+            Cleres, David
+          </author>
+          <author>
+            Tinschert, Peter
+          </author>
+          <author>
+            Shih, Chen Hsuan Iris
+          </author>
+          <author>
+            Rassouli, Frank
+          </author>
+          <author>
+            Boesch, Maximilian
+          </author>
+          <author>
+            Brutsche, Martin
+          </author>
+          <author>
+            Fleisch, Elgar
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>Nighttime Continuous Contactless Smartphone-Based Cough Monitoring for the Ward: Validation Study</title>
+      </titles>
+      <dates>
+        <year>2023</year>
+      </dates>
+      <volume>7</volume>
+      <electronic-resource-num>10.2196&#x2F;38439</electronic-resource-num>
+      <abstract>Background: Clinical deterioration can go unnoticed in hospital wards for hours. Mobile technologies such as wearables and smartphones enable automated, continuous, noninvasive ward monitoring and allow the detection of subtle changes in vital signs. Cough can be effectively monitored through mobile technologies in the ward, as it is not only a symptom of prevalent respiratory diseases such as asthma, lung cancer, and COVID-19 but also a predictor of acute health deterioration. In past decades, many efforts have been made to develop an automatic cough counting tool. To date, however, there is neither a standardized, sufficiently validated method nor a scalable cough monitor that can be deployed on a consumer-centric device that reports cough counts continuously. These shortcomings limit the tracking of coughing and, consequently, hinder the monitoring of disease progression in prevalent respiratory diseases such as asthma, chronic obstructive pulmonary disease, and COVID-19 in the ward. Objective: This exploratory study involved the validation of an automated smartphone-based monitoring system for continuous cough counting in 2 different modes in the ward. Unlike previous studies that focused on evaluating cough detection models on unseen data, the focus of this work is to validate a holistic smartphone-based cough detection system operating in near real time. Methods: Automated cough counts were measured consistently on devices and on computers and compared with cough and noncough sounds counted manually over 8-hour long nocturnal recordings in 9 patients with pneumonia in the ward. The proposed cough detection system consists primarily of an Android app running on a smartphone that detects coughs and records sounds and secondarily of a backend that continuously receives the cough detection information and displays the hourly cough counts. Cough detection is based on an ensemble convolutional neural network developed and trained on asthmatic cough data. Results: In this validation study, a total of 72 hours of recordings from 9 participants with pneumonia, 4 of whom were infected with SARS-CoV-2, were analyzed. All the recordings were subjected to manual analysis by 2 blinded raters. The proposed system yielded a sensitivity and specificity of 72% and 99% on the device and 82% and 99% on the computer, respectively, for detecting coughs. The mean differences between the automated and human rater cough counts were -1.0 (95% CI -12.3 to 10.2) and -0.9 (95% CI -6.5 to 4.8) coughs per hour within subject for the on-device and on-computer modes, respectively. Conclusions: The proposed system thus represents a smartphone cough counter that can be used for continuous hourly assessment of cough frequency in the ward. © 2023 Authors. All rights reserved.</abstract>
+      <publisher>JMIR Publications Inc.</publisher>
+      <periodical><full-title>JMIR Formative Research</full-title></periodical>
+      <keywords>
+        <keyword>COVID-19</keyword>
+        <keyword>convolutional neural network</keyword>
+        <keyword>cough monitoring</keyword>
+        <keyword>machine learning</keyword>
+        <keyword>mobile phone</keyword>
+        <keyword>mobile sensing</keyword>
+        <keyword>ward monitoring</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.scopus.com&#x2F;pages&#x2F;publications&#x2F;85149144075?origin&#x3D;scopusAI</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Sharma, Manuja
+          </author>
+          <author>
+            Nduba, Videlis
+          </author>
+          <author>
+            Njagi, Lilian N.
+          </author>
+          <author>
+            Murithi, Wilfred
+          </author>
+          <author>
+            Mwongera, Zipporah
+          </author>
+          <author>
+            Hawn, Thomas R.
+          </author>
+          <author>
+            Patel, Shwetak N.
+          </author>
+          <author>
+            Horne, David J.
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>TBscreen: A passive cough classifier for tuberculosis screening with a controlled dataset</title>
+      </titles>
+      <dates>
+        <year>2024</year>
+          <pub-dates>
+            <date>1</date>
+          </pub-dates>
+      </dates>
+      <volume>10</volume>
+      <issue>1</issue>
+      <accession-num>38170773</accession-num>
+      <electronic-resource-num>10.1126&#x2F;sciadv.adi0282</electronic-resource-num>
+      <abstract>Recent respiratory disease screening studies suggest promising performance of cough classifiers, but potential biases in model training and dataset quality preclude robust conclusions. To examine tuberculosis (TB) cough diagnostic features, we enrolled subjects with pulmonary TB (N &#x3D; 149) and controls with other respiratory illnesses (N &#x3D; 46) in Nairobi. We collected a dataset with 33,000 passive coughs and 1600 forced coughs in a controlled setting with similar demographics. We trained a ResNet18-based cough classifier using images of passive cough scalogram as input and obtained a fivefold cross-validation sensitivity of 0.70 (±0.11 SD). The smartphone-based model had better performance in subjects with higher bacterial load {receiver operating characteristic–area under the curve (ROC-AUC): 0.87 [95% confidence interval (CI): 0.87 to 0.88], P &lt; 0.001} or lung cavities [ROC-AUC: 0.89 (95% CI: 0.88 to 0.89), P &lt; 0.001]. Overall, our data suggest that passive cough features distinguish TB from non-TB subjects and are associated with bacterial burden and disease severity. © 2024 the Authors, some rights reserved; exclusive licensee American Association for the Advancement of Science. no claim to original U.S. Government Works. distributed under a creative commons Attribution license 4.0 (cc BY).</abstract>
+      <publisher>American Association for the Advancement of Science</publisher>
+      <periodical><full-title>Science Advances</full-title></periodical>
+      <keywords>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.scopus.com&#x2F;pages&#x2F;publications&#x2F;85181765328?origin&#x3D;scopusAI</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Jember, Amsalu Fentie
+          </author>
+          <author>
+            Ayano, Yehualashet Megersa
+          </author>
+          <author>
+            Debelee, Taye Girma
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>Robust Cough Analysis System for Diagnosis of Tuberculosis Using Artificial Neural Network</title>
+      </titles>
+      <dates>
+        <year>2023</year>
+      </dates>
+      <volume>1800 CCIS</volume>
+      <pages>3-26</pages>
+      <isbn>9783031313264</isbn>
+      <electronic-resource-num>10.1007&#x2F;978-3-031-31327-1_1</electronic-resource-num>
+      <abstract>This research proposed a robust and easily applied method for tuberculosis (TB) screening system based on the analysis of patients’ cough sounds. The coughing sound of patients with TB have distinct mathematical features or information that can indicate a disease. For this research, dateset of 6476 cough and non-cough sound events was collected from patients with various respiratory diseases from Bahir Dar Felege Hiwot compressive specialized hospital using three different recorders. An automatic cough detection and classification system were implemented using an artificial neural network (ANN) and a support vector machine. The algorithms used Mel frequency cepstral coefficient (MFCC) features to detect cough sound from the recording, and then classify it as TB or non-TB. The MFCCs are machine-based methods for detecting and classifying sounds by mimic human hearing perception. Audio signal processing was done to extract the robust MFCC features, which were achieved by pre-processing and feature engineering efforts. The ANN outperforms the SVM in cough detection, with a 98.2% accuracy and an F1-score of 98.1%, and in TB&#x2F;non-TB classification, with a 92.3% accuracy and an F1-score of 87.7%. The result shows the potential of the proposed cough sound analysis framework for the diagnosis of TB. This study contributes to the development of a robust TB diagnosis system that addresses fundamental gaps in the cough sound analysis area and can be transformed into a cost-effective alternative to the existing diagnosis. © 2023, The Author(s), under exclusive license to Springer Nature Switzerland AG.</abstract>
+      <publisher>Springer Science and Business Media Deutschland GmbH</publisher>
+      <periodical><full-title>Communications in Computer and Information Science</full-title></periodical>
+      <keywords>
+        <keyword>Mel frequency cepstral coefficient</keyword>
+        <keyword>Neural Network</keyword>
+        <keyword>Tuberculosis</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.scopus.com&#x2F;pages&#x2F;publications&#x2F;85173565751?origin&#x3D;scopusAI</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Sahoo, Rakesh Kumar
+          </author>
+          <author>
+            Sahoo, Krushna Chandra
+          </author>
+          <author>
+            Sinha, Abhinav
+          </author>
+          <author>
+            Talukdar, Rounik
+          </author>
+          <author>
+            Mishra, Milinda
+          </author>
+          <author>
+            Bhattacharya, Debdutta
+          </author>
+          <author>
+            Pati, Sanghamitra
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>Diagnostic accuracy of artificial intelligence for tuberculosis detection from cough sounds: a systematic review and meta-analysis</title>
+      </titles>
+      <dates>
+        <year>2026</year>
+          <pub-dates>
+            <date>6</date>
+          </pub-dates>
+      </dates>
+      <volume>9</volume>
+      <electronic-resource-num>10.3389&#x2F;frai.2026.1774125</electronic-resource-num>
+      <abstract>Tuberculosis (TB) remains the leading cause of death from infectious diseases globally, with significant diagnostic challenges in low- and middle-income countries. Artificial intelligence (AI) analysis of cough sounds could offer an inexpensive and accessible solution for detecting TB. This systematic review and meta-analysis evaluated the diagnostic accuracy of AI-based cough sound analysis for screening TB and identified key methodological gaps. We performed a systematic review (PROSPERO: CRD420250656065), searching PubMed, Scopus, IEEE, Web of Science, and CINAHL for studies published between 1 January 2009 and 31 December 2024. Included studies focused on the application of AI-algorithms for TB screening based on cough sound analysis. Risk of bias was assessed using the QUADAS-AI tool. The sensitivity, specificity, and area under the curve were extracted to quantify diagnostic performance. Overall, 14 studies were found, largely from Asia and Africa. Although a meta-analysis of seven studies showed a pooled sensitivity of 91% (95% CI: 88–94%) and a specificity of 89% (95% CI: 85–92%), with a diagnostic odds ratio of 81.61 and an area under the curve of 0.9539, indicating strong diagnostic accuracy, most of the included studies focused on analytical validity. Artificial intelligence models for cough sounds might improve TB detection, particularly in resource-limited settings, by offering a non-invasive, rapid screening tool. However, the high risk of bias, heterogeneity, and reliance on internal validation highlights the need for multicenter clinical validity studies before adoption. Copyright © 2026 Sahoo, Sahoo, Sinha, Talukdar, Mishra, Bhattacharya and Pati.</abstract>
+      <publisher>Frontiers Media SA</publisher>
+      <periodical><full-title>Frontiers in Artificial Intelligence</full-title></periodical>
+      <keywords>
+        <keyword>artificial intelligence</keyword>
+        <keyword>cough sounds</keyword>
+        <keyword>diagnostic accuracy</keyword>
+        <keyword>systematic review</keyword>
+        <keyword>tuberculosis detection</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.scopus.com&#x2F;pages&#x2F;publications&#x2F;105044298137?origin&#x3D;scopusAI</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Chowdary, Gutta J.
+          </author>
+          <author>
+            Ali, Shams Nafisa
+          </author>
+          <author>
+            Sakpuntoon, Varunya
+          </author>
+          <author>
+            Shapiro, Adrienne E.
+          </author>
+          <author>
+            Restrepo, Blanca I.
+          </author>
+          <author>
+            Pont, Stephen J.
+          </author>
+          <author>
+            Armitige, Lisa Y.
+          </author>
+          <author>
+            Kingwara, Leonard
+          </author>
+          <author>
+            Villa, Umberto E.
+          </author>
+          <author>
+            Panpradist, Nuttada
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>AI Based Cough Analysis for Pulmonary Tuberculosis Triage and Diagnosis: A Technical Review</title>
+      </titles>
+      <dates>
+        <year>2026</year>
+          <pub-dates>
+            <date>9</date>
+          </pub-dates>
+      </dates>
+      <volume>3</volume>
+      <pages>56-</pages>
+      <issue>1</issue>
+      <electronic-resource-num>10.1038&#x2F;s44385-026-00110-9</electronic-resource-num>
+      <abstract>Artificial intelligence-based cough analysis has emerged as a potential non-sputum approach for pulmonary tuberculosis triage and diagnostic support. This technical review synthesizes evidence from cough-based TB studies, highlighting current datasets, AI methods, performance benchmarks, implementation requirements, and translational barriers. We identify key limitations, including dataset bias, recording variability, limited prospective validation, and insufficient evidence in early-stage or asymptomatic TB populations.</abstract>
+      <publisher>Nature Publishing Group</publisher>
+      <periodical><full-title>npj Biomedical Innovations 2026 3:1</full-title></periodical>
+      <keywords>
+        <keyword>Biomarkers</keyword>
+        <keyword>Computational biology and bioinformatics</keyword>
+        <keyword>Diseases</keyword>
+        <keyword>Health care</keyword>
+        <keyword>Mathematics and computing</keyword>
+        <keyword>Medical research</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.nature.com&#x2F;articles&#x2F;s44385-026-00110-9</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Zimmer, Alexandra J.
+          </author>
+          <author>
+            Ugarte-Gil, César
+          </author>
+          <author>
+            Pathri, Rahul
+          </author>
+          <author>
+            Dewan, Puneet
+          </author>
+          <author>
+            Jaganath, Devan
+          </author>
+          <author>
+            Cattamanchi, Adithya
+          </author>
+          <author>
+            Pai, Madhukar
+          </author>
+          <author>
+            Grandjean Lapierre, Simon
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>Making cough count in tuberculosis care</title>
+      </titles>
+      <dates>
+        <year>2022</year>
+          <pub-dates>
+            <date>7</date>
+          </pub-dates>
+      </dates>
+      <volume>2</volume>
+      <pages>83-</pages>
+      <issue>1</issue>
+      <electronic-resource-num>10.1038&#x2F;s43856-022-00149-w</electronic-resource-num>
+      <abstract>Cough assessment is central to the&amp;nbsp;clinical management of respiratory diseases, including tuberculosis (TB), but strategies to objectively and unobtrusively measure cough are lacking. Acoustic epidemiology is an emerging field that uses technology to detect cough sounds and analyze cough patterns to improve health outcomes among people with respiratory conditions linked to cough. This field is increasingly exploring the potential of artificial intelligence (AI) for more advanced applications, such as analyzing cough sounds as a biomarker for disease screening. While much of the data are preliminary, objective cough assessment could potentially transform disease control programs, including TB, and support individual patient management. Here, we present an overview of recent advances in this field and describe how cough assessment, if validated, could support public health programs at various stages of the TB care cascade. Zimmer et al. discuss the importance of cough assessment in clinical management of tuberculosis (TB). They describe how acoustic epidemiology, which uses recording devices and artificial intelligence to detect, record and analyze cough, can be used in TB control and individual patient management.</abstract>
+      <publisher>Nature Publishing Group</publisher>
+      <periodical><full-title>Communications Medicine 2022 2:1</full-title></periodical>
+      <keywords>
+        <keyword>Diagnostic markers</keyword>
+        <keyword>Prognostic markers</keyword>
+        <keyword>Tuberculosis</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.nature.com&#x2F;articles&#x2F;s43856-022-00149-w</url>
+        </related-urls>
+      </urls>
+    </record>
+    <record>
+      <ref-type name="Journal Article"></ref-type>
+      <contributors>
+        <authors>
+          <author>
+            Kafentzis, George P.
+          </author>
+          <author>
+            Selisios, Efstratios
+          </author>
+        </authors>
+        <secondary-authors>
+        </secondary-authors>
+      </contributors>
+      <titles>
+        <title>Tuberculosis Screening from Cough Audio: Baseline Models, Clinical Variables, and Uncertainty Quantification</title>
+      </titles>
+      <dates>
+        <year>2026</year>
+          <pub-dates>
+            <date>2</date>
+          </pub-dates>
+      </dates>
+      <volume>26</volume>
+      <pages>1223</pages>
+      <issue>4</issue>
+      <accession-num>41755164</accession-num>
+      <electronic-resource-num>10.3390&#x2F;S26041223</electronic-resource-num>
+      <abstract>In this paper, we propose a standardized framework for automatic tuberculosis (TB) detection from cough audio and routinely collected clinical data using machine learning. While TB screening from audio has attracted growing interest, progress is difficult to measure because existing studies vary substantially in datasets, cohort definitions, feature representations, model families, validation protocols, and reported metrics. Consequently, reported gains are often not directly comparable, and it remains unclear whether improvements stem from modeling advances or from differences in data and evaluation. We address this gap by establishing a strong, well-documented baseline for TB prediction using cough recordings and accompanying clinical metadata from a recently compiled dataset from several countries. Our pipeline is reproducible end-to-end, covering feature extraction, multimodal fusion, cougher-independent evaluation, and uncertainty quantification, and it reports a consistent suite of clinically relevant metrics to enable fair comparison. We further quantify performance for cough audio-only and fused (audio + clinical metadata) models, and release the full experimental protocol to facilitate benchmarking. This baseline is intended to serve as a common reference point and to reduce methodological variance that currently holds back progress in the field.</abstract>
+      <publisher>Multidisciplinary Digital Publishing Institute</publisher>
+      <periodical><full-title>Sensors 2026, Vol. 26, Page 1223</full-title></periodical>
+      <keywords>
+        <keyword>cough audio</keyword>
+        <keyword>cross</keyword>
+        <keyword>feature extraction</keyword>
+        <keyword>machine learning</keyword>
+        <keyword>tuberculosis</keyword>
+        <keyword>uncertainty quantification</keyword>
+        <keyword>validation</keyword>
+      </keywords>
+      <urls>
+        <related-urls>
+          <url>https:&#x2F;&#x2F;www.mdpi.com&#x2F;1424-8220&#x2F;26&#x2F;4&#x2F;1223</url>
+        </related-urls>
+      </urls>
+    </record>
+  </records>
+</xml>

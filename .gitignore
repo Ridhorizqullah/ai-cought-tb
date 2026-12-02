@@ -1,0 +1,32 @@
+# Dataset mentah (ratusan GB, jangan masuk git)
+data/*/
+!data/BACA_SAYA.md
+tbscreen/
+tambahan/
+contoh_batuk/
+*.zip
+
+# Cache fitur & unduhan
+.cache_*/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Hasil berukuran besar (CSV dan file kecil tetap masuk git)
+hasil/bobot/*
+!hasil/bobot/.gitkeep
+hasil/*.npz
+
+# Log unduhan & verifikasi
+unduh_log*.txt
+verifikasi_log.txt
+
+# hasil rapikan_folder.ps1
+hasil/contoh_batuk/
+hasil/log/
+alat/log/
+data/_arsip_zip/
+_lama/
+*.crdownload

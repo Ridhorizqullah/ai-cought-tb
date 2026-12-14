@@ -1,7 +1,7 @@
 """
 PEMBANDING PEMBAUR (Progres 12): seberapa jauh TB / asal dataset bisa ditebak TANPA isi batuk.
 
-    python eksperimen/e9_pembanding_pembaur.py
+    python eksperimen/revisi_lintas_negara/e9_pembanding_pembaur.py
 
 Tiga baris hasil -> hasil/csv/progres12_pembanding_pembaur.csv (kolom pembanding, dataset, n_pasien, auc):
   - tebak kohort (tbscreen): skor pasien = proporsi TB di kohort TBscreen pasien itu (kohort C tanpa TB).
@@ -22,7 +22,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # akar proyek
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # akar proyek
 from evaluasi.auc import auc
 from evaluasi.pembanding import auc_tebak_kelompok
 from evaluasi.skor_pasien import skor_pasien

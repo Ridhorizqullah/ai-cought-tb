@@ -4,8 +4,11 @@ import os
 import pandas as pd
 
 
-def simpan_per_dataset(baru: pd.DataFrame, jalur: str, dataset: str) -> pd.DataFrame:
+def simpan_per_dataset(baru: pd.DataFrame, jalur: str, dataset: str, versi: str | None = None) -> pd.DataFrame:
+    """versi = VERSI_PRAPROSES yang menghasilkan baris baru (dicatat di kolom versi_praproses)."""
     baru = baru.assign(dataset=dataset)
+    if versi is not None:
+        baru = baru.assign(versi_praproses=versi)
     gabung = baru
     if os.path.exists(jalur):
         lama = pd.read_csv(jalur)

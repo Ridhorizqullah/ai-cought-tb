@@ -19,3 +19,10 @@ def test_jalan_ulang_mengganti_baris_dataset_sama(tmp_path):
     simpan_per_dataset(pd.DataFrame({"pengujian": ["A"], "auc_pasien": [0.70]}), str(f), "zambia")
     out = simpan_per_dataset(pd.DataFrame({"pengujian": ["A"], "auc_pasien": [0.71]}), str(f), "zambia")
     assert len(out) == 1 and out.loc[0, "auc_pasien"] == 0.71
+
+
+def test_versi_praproses_dicatat_pada_baris_baru(tmp_path):
+    f = tmp_path / "p1.csv"
+    out = simpan_per_dataset(pd.DataFrame({"pengujian": ["A"], "auc_pasien": [0.70]}), str(f), "zambia", versi="v123")
+    assert out.loc[0, "versi_praproses"] == "v123"
+    assert pd.read_csv(f).loc[0, "versi_praproses"] == "v123"

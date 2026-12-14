@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 from evaluasi.auc_ci import auc_ci
 from evaluasi.sens_spes import sens_spes
 from evaluasi.simpan_hasil import simpan_per_dataset
+from praproses_audio.konstanta import VERSI_PRAPROSES
 from evaluasi.skor_pasien import skor_pasien
 from konfigurasi.dataset_config import ambil_config
 from konfigurasi.jalur import HASIL_CSV
@@ -84,7 +85,7 @@ def main():
 
     os.makedirs(HASIL_CSV, exist_ok=True)
     f = os.path.join(HASIL_CSV, "progres1_bocor_dan_perangkat.csv")
-    simpan_per_dataset(pd.DataFrame(hasil), f, a.dataset)
+    simpan_per_dataset(pd.DataFrame(hasil), f, a.dataset, versi=VERSI_PRAPROSES)
     print(f"\nTersimpan: {f}")
 
 

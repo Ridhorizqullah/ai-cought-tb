@@ -30,6 +30,7 @@ from konfigurasi.jalur import HASIL_CSV
 from pelatihan.cv_oof import cv_oof
 from pemuat_data.tbscreen import muat_tbscreen
 from pemuat_data.zambia import muat_zambia
+from praproses_audio.konstanta import VERSI_PRAPROSES
 
 warnings.filterwarnings("ignore")
 
@@ -63,6 +64,7 @@ def main():
     print(d.to_string(index=False))
     os.makedirs(HASIL_CSV, exist_ok=True)
     out = os.path.join(HASIL_CSV, "progres12_pembanding_pembaur.csv")
+    d["versi_praproses"] = VERSI_PRAPROSES
     d.to_csv(out, index=False)
     print(f"\nTersimpan: {out}")
 

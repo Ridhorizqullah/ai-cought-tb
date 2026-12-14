@@ -1,15 +1,15 @@
 """
-Fase 1: bukti metodologi di atas cache Zambia (baseline HistGradientBoosting, fitur statistik log-mel).
+Fase 1: bukti metodologi di atas cache fitur (--dataset tbscreen|zambia, default tbscreen; baseline HistGradientBoosting, fitur statistik log-mel).
 
-    python eksperimen/e0_bukti_bocor_dan_perangkat.py
+    python eksperimen/e0_bukti_bocor_dan_perangkat.py [--dataset zambia]
 
   A. Split ACAK per klip (StratifiedKFold) vs split per PASIEN (StratifiedGroupKFold):
      pada split acak, klip pasien yang sama ada di data latih DAN uji (kebocoran) -> AUC menggelembung.
-  B. AUC pasien per jenis perangkat (recorder, Phone A/B/C), dengan dua cara:
+  B. AUC pasien per jenis perangkat (cfg.perangkat), dengan dua cara:
      - 'oof_gabungan'  : latih pada semua perangkat (CV per pasien), AUC dihitung terpisah per perangkat
      - 'dalam_perangkat': latih dan uji hanya pada perangkat itu (CV per pasien di dalam perangkat)
      Pasien yang sama direkam di beberapa perangkat, jadi TIDAK ada uji latih-di-A-uji-di-B (itu bocor).
-Keluaran: hasil/csv/progres1_bocor_dan_perangkat.csv
+Keluaran: hasil/csv/progres1_bocor_dan_perangkat.csv (baris per dataset; dataset lain dipertahankan)
 """
 import argparse
 import os
@@ -23,6 +23,7 @@ from sklearn.model_selection import StratifiedKFold
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # akar proyek
 from evaluasi.auc_ci import auc_ci
 from evaluasi.sens_spes import sens_spes
+from evaluasi.simpan_hasil import simpan_per_dataset
 from evaluasi.skor_pasien import skor_pasien
 from konfigurasi.dataset_config import ambil_config
 from konfigurasi.jalur import HASIL_CSV
@@ -83,7 +84,7 @@ def main():
 
     os.makedirs(HASIL_CSV, exist_ok=True)
     f = os.path.join(HASIL_CSV, "progres1_bocor_dan_perangkat.csv")
-    pd.DataFrame(hasil).to_csv(f, index=False)
+    simpan_per_dataset(pd.DataFrame(hasil), f, a.dataset)
     print(f"\nTersimpan: {f}")
 
 

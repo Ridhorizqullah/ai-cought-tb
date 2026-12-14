@@ -54,6 +54,8 @@ def bangun_rekap(folder=HASIL_CSV):
                           catatan=d["ukuran_kb_float"].round(0).astype(str) + " KB float, " + d["ukuran_kb_int8"].round(0).astype(str)
                           + " KB int8, " + d["ms_per_klip_int8"].round(2).astype(str) + " ms/klip int8; AUC float "
                           + d["auc_pasien_float"].round(3).astype(str)))
+    tambah("progres12_pembanding_pembaur.csv", "12. Pembanding pembaur",
+           lambda d: dict(skenario=d["pembanding"] + " (" + d["dataset"] + ")", catatan=""))
     tabel = pd.concat(bagian, ignore_index=True) if bagian else pd.DataFrame(columns=KOLOM)
     return tabel, hilang
 

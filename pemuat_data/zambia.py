@@ -12,7 +12,7 @@ from konfigurasi.jalur import CACHE, CONTOH, HASIL_CSV, META_ZAMBIA, ZAMBIA
 from praproses_audio.baca_audio import baca_audio
 from praproses_audio.deteksi_batuk import deteksi_batuk
 from praproses_audio.fitur_klip import fitur_klip
-from praproses_audio.konstanta import N_MEL, SR
+from praproses_audio.konstanta import N_MEL, SR, VERSI_PRAPROSES
 
 ZAM, META_ZAM = ZAMBIA, META_ZAMBIA
 
@@ -60,7 +60,7 @@ def pilih_contoh(fl, n):
 
 def muat_zambia(a, fn=fitur_klip, bentuk=(4 * N_MEL,), nama=""):
     """fn(klip)->array berbentuk `bentuk` per klip (default: fitur statistik (256,)). nama = akhiran cache."""
-    tag = f"zam{nama}_a{a.ambang_db}_{a.batas_file}"
+    tag = f"zam{nama}_a{a.ambang_db}_{a.batas_file}_{VERSI_PRAPROSES}"
     f_x, f_m = os.path.join(CACHE, tag + "_X.npy"), os.path.join(CACHE, tag + "_meta.csv")
     f_s = os.path.join(HASIL_CSV, "statistik_deteksi_zambia.csv")
     os.makedirs(os.path.dirname(f_s), exist_ok=True)

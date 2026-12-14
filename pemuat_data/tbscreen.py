@@ -10,6 +10,7 @@ from joblib import Parallel, delayed
 from konfigurasi.jalur import CACHE, TBSCREEN
 from praproses_audio.baca_audio import baca_audio
 from praproses_audio.fitur_klip import fitur_klip
+from praproses_audio.konstanta import VERSI_PRAPROSES
 
 TBS = os.path.join(TBSCREEN, "Passive_coughs")        # batuk pasif (dipakai skrip gabungan)
 ROOT = TBSCREEN
@@ -82,8 +83,8 @@ def kerja_tbscreen(nama, fn=fitur_klip):
 
 def muat_tbscreen(a, fn=fitur_klip, nama=""):
     """fn(klip)->array per klip (default: fitur statistik (256,)). nama = akhiran cache, beda untuk tiap fn."""
-    tag = "tbs_wav" + nama
-    f_x, f_m = os.path.join(CACHE, f"{tag}_{a.batas_file}_X.npy"), os.path.join(CACHE, f"{tag}_{a.batas_file}_meta.csv")
+    tag = f"tbs_wav{nama}_{a.batas_file}_{VERSI_PRAPROSES}"
+    f_x, f_m = os.path.join(CACHE, f"{tag}_X.npy"), os.path.join(CACHE, f"{tag}_meta.csv")
     if os.path.exists(f_x) and not a.segarkan:
         print(f"TBscreen: dimuat dari cache ({f_x})")
         return np.load(f_x), pd.read_csv(f_m)

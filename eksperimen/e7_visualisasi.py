@@ -5,6 +5,8 @@ Visualisasi otomatis seluruh hasil eksperimen Bab 4 (PNG 300 dpi, SVG, PDF) di h
 
 Membaca CSV nyata dari hasil/csv/. Jika sebagian CSV belum tersedia, skrip memberi peringatan
 dan tetap membuat seluruh grafik yang datanya sudah ada (tanpa data dummy).
+CSV yang kolom `versi_praproses`-nya tidak sama dengan VERSI_PRAPROSES sekarang (atau tidak punya kolom itu) DILEWATI,
+supaya angka dari pipeline lama tidak tercampur. Kolom itu ditulis oleh alat/jalankan_semua.py.
 """
 import glob
 import os
@@ -28,6 +30,7 @@ from sklearn.metrics import (
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from konfigurasi.jalur import HASIL, HASIL_CSV
+from praproses_audio.konstanta import VERSI_PRAPROSES
 from triase.kalibrasi import brier, ece, kalibrasi_oof
 
 warnings.filterwarnings("ignore")
@@ -38,12 +41,23 @@ FORMATS = ("png", "svg", "pdf")
 PAL = {"biru": "#2b6cb0", "oranye": "#dd6b20", "hijau": "#2f855a", "kuning": "#d69e2e", "merah": "#c53030", "abu": "#718096"}
 
 
+def _versi_cocok(d, nama):
+    v = set(d["versi_praproses"].astype(str)) if "versi_praproses" in d else set()
+    if v != {VERSI_PRAPROSES}:
+        print(f"[WARN] {nama}: versi praproses {sorted(v) or 'tidak tercatat'} != {VERSI_PRAPROSES} — dilewati "
+              f"(jalankan ulang lewat alat/jalankan_semua.py).")
+        return False
+    return True
+
+
 def _baca(nama):
     f = os.path.join(HASIL_CSV, nama)
     if not os.path.exists(f):
         print(f"[WARN] {nama} belum tersedia — grafik terkait dilewati.")
         return None
     d = pd.read_csv(f)
+    if not _versi_cocok(d, nama):
+        return None
     if d.empty:
         print(f"[WARN] {nama} kosong — grafik terkait dilewati.")
         return None
@@ -217,15 +231,16 @@ def g7_noisy_label():
 
 # ---- KALIBRASI ----
 def _muat_oof_terbaik():
-    fusi_files = sorted(glob.glob(os.path.join(HASIL_CSV, "oof_fusi_*.csv")))
-    if fusi_files:
-        d = pd.read_csv(fusi_files[0])
-        return d["y"].values.astype(int), d["p_fusi"].values, os.path.basename(fusi_files[0])
-    oof_files = sorted(glob.glob(os.path.join(HASIL_CSV, "oof_*.csv")))
-    if oof_files:
-        d = pd.read_csv(oof_files[0])
-        return d["y"].values.astype(int), d["p"].values, os.path.basename(oof_files[0])
-    return None, None, None
+    """Fusi terbaik menurut progres7 (sumber yang sama dengan yang dipakai e5), bukan file pertama menurut abjad."""
+    d7 = _baca("progres7_fusi_klinis.csv")
+    if d7 is None or not (d7.skenario == "fusi").any():
+        return None, None, None
+    sumber = d7[d7.skenario == "fusi"].sort_values("auc", ascending=False).iloc[0]["sumber_audio"]
+    nama = f"oof_fusi_{sumber}.csv"
+    d = _baca(nama)
+    if d is None:
+        return None, None, None
+    return d["y"].values.astype(int), d["p_fusi"].values, nama
 
 
 def g8_reliability():
@@ -316,6 +331,8 @@ def _kumpul_oof():
     for p in sorted(glob.glob(os.path.join(HASIL_CSV, "oof_*.csv"))):
         nm = os.path.basename(p).replace("oof_", "").replace(".csv", "")
         df = pd.read_csv(p)
+        if not _versi_cocok(df, os.path.basename(p)):
+            continue
         if {"y", "p"}.issubset(df.columns):
             out[nm] = (df["y"].values.astype(int), df["p"].values)
         elif {"y", "p_fusi"}.issubset(df.columns):

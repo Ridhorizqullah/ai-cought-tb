@@ -25,6 +25,7 @@ from evaluasi.lipatan_pasien import lipatan_pasien
 from evaluasi.sens_spes import sens_spes
 from evaluasi.skor_pasien import skor_pasien
 from konfigurasi.jalur import CACHE, HASIL_CSV
+from praproses_audio.konstanta import VERSI_PRAPROSES
 from pelatihan.model import model
 
 warnings.filterwarnings("ignore")
@@ -57,9 +58,9 @@ def main():
     ap.add_argument("--lipatan", type=int, default=5)
     a = ap.parse_args()
 
-    X = np.load(os.path.join(CACHE, f"zam_a{a.ambang_db}_0_X.npy"))
-    m = pd.read_csv(os.path.join(CACHE, f"zam_a{a.ambang_db}_0_meta.csv"))
-    sk = pd.read_csv(os.path.join(CACHE, f"zam_panns_a{a.ambang_db}.csv"))
+    from konfigurasi.dataset_config import ambil_config
+    X, m = ambil_config("zambia").muat_stat(ambang_db=a.ambang_db)
+    sk = pd.read_csv(os.path.join(CACHE, f"zam_panns_a{a.ambang_db}_{VERSI_PRAPROSES}.csv"))
     assert len(sk) == len(m) == len(X), "skor PANNs tidak sejajar dengan cache fitur"
     y, g, pc = m["y"].values, m["grup"].values, sk["p_cough"].values
     semua = np.ones(len(y), bool)

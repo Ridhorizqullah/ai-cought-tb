@@ -22,7 +22,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # akar proyek
 from konfigurasi.config import N_FRAME
 from konfigurasi.jalur import HASIL, HASIL_CSV
-from pelatihan.latih_audio import N_FITUR, buat_model
+from pelatihan.latih_audio import N_FITUR, buat_model, jalur_bobot
 
 warnings.filterwarnings("ignore")
 
@@ -131,7 +131,7 @@ def main():
     oof_f, oof_i = np.full(len(y), np.nan), np.full(len(y), np.nan)
     baris, prap = [], {}
     for k in range(int(fold.max()) + 1):
-        pt = os.path.join(HASIL, "bobot", f"{jenis}_{nama}_{tag}_lipatan{k}.pt")
+        pt = jalur_bobot(jenis, nama, tag, k)
         d = torch.load(pt, weights_only=False)
         te = np.flatnonzero(fold == k)
         z = lambda idx: ((ubah_fitur(X[idx], jenis) - d["mu"]) / d["sd"]).astype(np.float32)[:, None]

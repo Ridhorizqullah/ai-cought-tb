@@ -1,13 +1,13 @@
 """Log-mel spectrogram 64 pita (100-8000 Hz)."""
 import numpy as np
 
-from praproses_audio.konstanta import HOP, N_FFT, N_MEL, SR, WIN
+from praproses_audio.konstanta import F_MAKS, F_MIN, HOP, N_FFT, N_MEL, SR, WIN
 
 
 def _filterbank():
     hz2mel = lambda f: 2595 * np.log10(1 + f / 700)
     mel2hz = lambda m: 700 * (10 ** (m / 2595) - 1)
-    pts = mel2hz(np.linspace(hz2mel(100.0), hz2mel(8000.0), N_MEL + 2))
+    pts = mel2hz(np.linspace(hz2mel(F_MIN), hz2mel(F_MAKS), N_MEL + 2))
     f = np.linspace(0, SR / 2, N_FFT // 2 + 1)
     fb = np.zeros((N_MEL, len(f)))
     for i in range(N_MEL):

@@ -113,6 +113,12 @@ def latih_satu(nama, jenis, X, y, g, idx_tr, epoch=20, sabar=5, batch=128, lr=1e
     return model, mu, sd, dict(epoch_terbaik=ep_terbaik, auc_validasi=terbaik)
 
 
+def jalur_bobot(jenis, nama, tag, k):
+    """Bobot satu lipatan; VERSI_PRAPROSES di nama file agar bobot dari praproses lama tidak dipakai ulang."""
+    from praproses_audio.konstanta import VERSI_PRAPROSES
+    return os.path.join(HASIL, "bobot", f"{jenis}_{nama}_{tag}_{VERSI_PRAPROSES}_lipatan{k}.pt")
+
+
 def simpan_lipatan(y, g, k, nama_berkas="lipatan_zambia.csv"):
     """Daftar pasien per lipatan (agar eksperimen bisa diulang dan dipakai ulang oleh skrip lain)."""
     lip = np.full(len(y), -1)
@@ -126,7 +132,7 @@ def simpan_lipatan(y, g, k, nama_berkas="lipatan_zambia.csv"):
 
 def cv_audio(nama, jenis, X, y, g, k=5, epoch=15, sabar=4, maks_klip=30, tag=None, lanjut=True, cetak=print,
              pembersih=None):
-    """CV per pasien. Bobot tiap lipatan -> hasil/bobot/{jenis}_{nama}_{tag}_lipatan{i}.pt.
+    """CV per pasien. Bobot tiap lipatan -> jalur_bobot(...) = hasil/bobot/{jenis}_{nama}_{tag}_{versi}_lipatan{i}.pt.
 
     lanjut=True: lipatan yang bobotnya sudah ada dimuat, bukan dilatih ulang (bisa dilanjutkan setelah terputus).
     pembersih(tr, te) -> (tr_baru, y_latih): hanya untuk DATA LATIH. tr_baru harus himpunan bagian dari tr dan y_latih
@@ -144,7 +150,7 @@ def cv_audio(nama, jenis, X, y, g, k=5, epoch=15, sabar=4, maks_klip=30, tag=Non
             assert np.isin(tr, tr_asli).all(), "pembersih menambah sampel di luar data latih"
             assert (y_latih[te] == y[te]).all(), "pembersih mengubah label data uji"
         assert set(g[tr]).isdisjoint(set(g[te])), "pasien yang sama di data latih dan uji"
-        f = os.path.join(HASIL, "bobot", f"{jenis}_{nama}_{tag}_lipatan{i}.pt")
+        f = jalur_bobot(jenis, nama, tag, i)
         if lanjut and os.path.exists(f):
             d = torch.load(f, weights_only=False)
             model = buat_model(nama, jenis)

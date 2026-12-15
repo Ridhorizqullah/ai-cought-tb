@@ -86,6 +86,13 @@ def _label_bar(ax, bars, fmt="{:.3f}", offset=0.015):
 
 
 # ---- RQ1 ----
+def _label_dataset(d):
+    """Nama dataset untuk grafik; CSV lama tanpa kolom `dataset` hanya berisi TBscreen."""
+    if "dataset" not in d:
+        return pd.Series(["TBscreen"] * len(d), index=d.index)
+    return d["dataset"].map({"tbscreen": "TBscreen", "zambia": "Zambia"}).fillna(d["dataset"])
+
+
 def g1_leakage():
     d = _baca("progres1_bocor_dan_perangkat.csv")
     if d is None:
@@ -93,16 +100,26 @@ def g1_leakage():
     sub = d[d["pengujian"].str.startswith("A.")].copy()
     if sub.empty:
         return None
-    sub["label"] = np.where(sub["pengujian"].str.contains("ACAK", case=False), "Random Split\n(Bocor Pasien)", "GroupKFold\n(Per Pasien)")
-    fig, ax = plt.subplots(figsize=(5.5, 4.2))
-    bars = ax.bar(sub["label"], sub["auc_pasien"], yerr=_yerr(sub, "auc_pasien"), capsize=5,
-                  color=[PAL["merah"], PAL["biru"]], width=0.5, alpha=0.9)
+    sub["ds"] = _label_dataset(sub)
+    sub["acak"] = sub["pengujian"].str.contains("ACAK", case=False)
+    daftar_ds = list(dict.fromkeys(sub["ds"]))
+    x = np.arange(len(daftar_ds))
+    w = 0.36
+    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    for i, (acak, nama, warna) in enumerate(((True, "Random Split (Bocor Pasien)", PAL["merah"]),
+                                              (False, "GroupKFold (Per Pasien)", PAL["biru"]))):
+        r = sub[sub["acak"] == acak].set_index("ds").reindex(daftar_ds)
+        bars = ax.bar(x + (i - 0.5) * w, r["auc_pasien"], width=w, yerr=_yerr(r, "auc_pasien"), capsize=4,
+                      color=warna, alpha=0.9, label=nama)
+        for b, (_, rr) in zip(bars, r.iterrows()):
+            ax.text(b.get_x() + b.get_width() / 2, rr["ci_atas"] + 0.02, f"{rr['auc_pasien']:.3f}",
+                    ha="center", va="bottom", fontweight="bold", fontsize=9)
     ax.axhline(0.5, color=PAL["abu"], ls="--", lw=1)
-    ax.set_ylim(0, 1.08)
+    ax.set_xticks(x, daftar_ds)
+    ax.set_ylim(0, 1.12)
     ax.set_ylabel("Patient-Level ROC-AUC (95% CI)")
     ax.set_title("Dampak Speaker Leakage terhadap Performa Model")
-    for b, (_, r) in zip(bars, sub.iterrows()):
-        ax.text(b.get_x() + b.get_width() / 2, r["ci_atas"] + 0.02, f"{r['auc_pasien']:.3f}", ha="center", va="bottom", fontweight="bold")
+    ax.legend(loc="lower right", frameon=True)
     return _simpan(fig, "grafik_leakage")
 
 
@@ -113,20 +130,24 @@ def g2_perangkat():
     sub = d[d["pengujian"].str.startswith("B.")].copy()
     if sub.empty:
         return None
+    sub["ds"] = _label_dataset(sub)
     sub["skema"] = np.where(sub["pengujian"].str.contains("oof_gabungan"), "OOF Gabungan", "Dalam Perangkat")
-    p = sub.pivot(index="kelompok", columns="skema", values="auc_pasien")
-    fig, ax = plt.subplots(figsize=(6.8, 4.2))
-    x = np.arange(len(p.index))
+    daftar_ds = list(dict.fromkeys(sub["ds"]))
+    fig, axes = plt.subplots(1, len(daftar_ds), figsize=(4.6 * len(daftar_ds), 4.2), squeeze=False, sharey=True)
     w = 0.36
-    for i, (kol, w_col) in enumerate(zip(p.columns, [PAL["biru"], PAL["oranye"]])):
-        bars = ax.bar(x + (i - 0.5) * w, p[kol].values, width=w, label=kol, color=w_col, alpha=0.9)
-        _label_bar(ax, bars, offset=0.012)
-    ax.axhline(0.5, color=PAL["abu"], ls="--", lw=1)
-    ax.set_xticks(x, [str(k).title() for k in p.index])
-    ax.set_ylim(0, 1.0)
-    ax.set_ylabel("Patient-Level ROC-AUC")
-    ax.set_title("Performa Model per Perangkat Perekam")
-    ax.legend(frameon=True)
+    for ax, ds in zip(axes[0], daftar_ds):
+        p = sub[sub["ds"] == ds].pivot(index="kelompok", columns="skema", values="auc_pasien")
+        x = np.arange(len(p.index))
+        for i, (kol, w_col) in enumerate(zip(p.columns, [PAL["oranye"], PAL["biru"]])):
+            bars = ax.bar(x + (i - 0.5) * w, p[kol].values, width=w, label=kol, color=w_col, alpha=0.9)
+            _label_bar(ax, bars, offset=0.012)
+        ax.axhline(0.5, color=PAL["abu"], ls="--", lw=1)
+        ax.set_xticks(x, [str(k).title() for k in p.index])
+        ax.set_ylim(0, 1.0)
+        ax.set_title(ds)
+    axes[0][0].set_ylabel("Patient-Level ROC-AUC")
+    axes[0][0].legend(frameon=True)
+    fig.suptitle("Performa Model per Perangkat Perekam")
     return _simpan(fig, "grafik_perangkat")
 
 
@@ -165,24 +186,55 @@ def g4_ranking_model():
 
 
 # ---- RQ3 ----
+def _data_lintas(d):
+    """Baris tanpa standardisasi, urut per negara latih: dalam negara (CV) lalu lintas negara."""
+    nama = {"kenya": "TBscreen", "zambia": "Zambia"}
+    sub = d[d["standardisasi"] == "tidak"].copy()
+    sub["cv"] = sub["latih"] == sub["uji"]
+    sub["label"] = (sub["latih"].map(nama) + " -> " + sub["uji"].map(nama)
+                    + np.where(sub["cv"], " (CV)", ""))
+    sub["urut_latih"] = sub["latih"].map({"kenya": 0, "zambia": 1})
+    return sub.sort_values(["urut_latih", "cv"], ascending=[True, False]).reset_index(drop=True)
+
+
 def g5_cross_country():
     d = _baca("progres3_lintas_negara.csv")
     if d is None:
         return None
-    sub = d[(d["latih"] != d["uji"]) & (d["standardisasi"] == "tidak")].copy()
+    sub = _data_lintas(d)
     if sub.empty:
         return None
-    sub["label"] = sub["latih"].replace({"kenya": "TBscreen", "zambia": "Zambia"}) + " -> " + sub["uji"].replace({"kenya": "TBscreen", "zambia": "Zambia"})
-    fig, ax = plt.subplots(figsize=(5.8, 4.2))
-    bars = ax.bar(sub["label"], sub["auc"], yerr=_yerr(sub), capsize=5, color=[PAL["oranye"], PAL["biru"]], width=0.5, alpha=0.9)
+    warna = [PAL["biru"] if cv else PAL["oranye"] for cv in sub["cv"]]
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    bars = ax.bar(sub["label"].str.replace(" -> ", "\n-> ", regex=False), sub["auc"], yerr=_yerr(sub), capsize=5,
+                  color=warna, width=0.6, alpha=0.9)
     ax.axhline(0.5, color=PAL["merah"], ls="--", lw=1.2, label="Random Guessing (AUC = 0.5)")
-    ax.set_ylim(0.3, 0.9)
+    ax.bar([0], [0], color=PAL["biru"], label="Dalam negara (CV per pasien)")
+    ax.bar([0], [0], color=PAL["oranye"], label="Lintas negara (zero-refit)")
+    ax.set_ylim(0.3, 0.95)
     ax.set_ylabel("Patient-Level ROC-AUC (95% CI)")
-    ax.set_title("Generalisasi Lintas Negara (Tanpa Adaptasi Domain)")
-    ax.legend(loc="upper right")
+    ax.set_title("Dalam Negara vs Lintas Negara (Tanpa Adaptasi Domain)")
+    ax.legend(loc="upper right", fontsize=8)
     for b, (_, r) in zip(bars, sub.iterrows()):
         ax.text(b.get_x() + b.get_width() / 2, r["ci_atas"] + 0.015, f"{r['auc']:.3f}", ha="center", fontweight="bold")
     return _simpan(fig, "cross_country")
+
+
+def g15_pembanding_pembaur():
+    d = _baca("progres12_pembanding_pembaur.csv")
+    if d is None:
+        return None
+    nama = {"tebak kohort": "Kohort saja\n(TBscreen)", "tebak klinik": "Klinik saja\n(Zambia)",
+            "tebak asal dataset": "Asal dataset\n(Kenya vs Zambia)"}
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    bars = ax.bar(d["pembanding"].map(nama).fillna(d["pembanding"]), d["auc"],
+                  color=[PAL["merah"], PAL["hijau"], PAL["abu"]][:len(d)], width=0.55, alpha=0.9)
+    _label_bar(ax, bars, offset=0.015)
+    ax.axhline(0.5, color=PAL["abu"], ls="--", lw=1)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Patient-Level ROC-AUC (tanpa audio / tebak asal)")
+    ax.set_title("Pembanding Pembaur: Seberapa Mudah Ditebak Tanpa Sinyal TB")
+    return _simpan(fig, "pembanding_pembaur")
 
 
 def g6_fusi_klinis():
@@ -394,7 +446,7 @@ def main():
         g1_leakage, g2_perangkat, g3_heatmap_model_fitur, g4_ranking_model,
         g5_cross_country, g6_fusi_klinis, g7_noisy_label,
         g8_reliability, g9_ece_comparison, g10_triage_pie, g11_triage_stacked,
-        g12_roc_curves, g13_pr_curves, g14_confusion_matrix,
+        g12_roc_curves, g13_pr_curves, g14_confusion_matrix, g15_pembanding_pembaur,
     ]
     dibuat = [res for fn in fungsi if (res := fn()) is not None]
     print(f"\nSelesai: {len(dibuat)}/{len(fungsi)} grafik dibuat di {DIR_GRAFIK}\\{{png,svg,pdf}}:")

@@ -5,11 +5,11 @@
 \addcontentsline{toc}{chapter}{INTISARI}
 
 \begin{singlespace}
-\setlength{\parindent}{1.27cm}
+\setlength{\parindent}{1cm}
 \noindent
 Tuberkulosis (TB) masih menjadi penyakit menular dengan beban terbesar di dunia, dan sekitar 2,2 juta orang yang sakit pada tahun 2025 tidak terdiagnosis atau tidak tercatat. Tes konfirmasi seperti GeneXpert terbatas di fasilitas kesehatan tingkat pertama, sehingga diperlukan triase awal yang murah dan tidak memakai dahak. Klasifikasi suara batuk sering dilaporkan akurat, tetapi jarang dievaluasi per pasien, jarang diuji pada data negara lain, dan keluarannya jarang dikalibrasi.
 
-Penelitian ini merancang dan mengevaluasi prototipe triase awal TB dari rekaman batuk dan gejala klinis singkat. \textit{Dataset} TBscreen Kenya (123 pasien) dipakai untuk pengembangan dan CIDRZ Zambia (364 pasien) untuk validasi eksternal tanpa pelatihan ulang. Fitur MFCC dan \textit{Mel-spectrogram} dibandingkan pada model CNN, ResNet, dan BiLSTM kecil dengan \textit{histogram-based gradient boosting} (HGB) sebagai pembanding, lalu dikalibrasi dan dibagi ke zona Hijau, Kuning, dan Merah.
+Tugas akhir ini merancang dan mengevaluasi prototipe triase awal TB dari rekaman batuk dan gejala klinis singkat. \textit{Dataset} TBscreen Kenya (123 pasien) dipakai untuk pengembangan dan CIDRZ Zambia (364 pasien) untuk validasi eksternal tanpa pelatihan ulang. Fitur MFCC dan \textit{Mel-spectrogram} dibandingkan pada model CNN, ResNet, dan BiLSTM kecil dengan \textit{histogram-based gradient boosting} (HGB) sebagai pembanding, lalu dikalibrasi dan dibagi ke zona Hijau, Kuning, dan Merah.
 
 Pembagian acak per klip menggelembungkan AUC tingkat pasien (TBscreen 0,974 menjadi 0,750; Zambia 0,915 menjadi 0,746). HGB (0,750) mengungguli model \textit{neural} terbaik (0,676). Model audio turun ke 0,570 saat dipindah dari Kenya ke Zambia, sedangkan fusi gejala klinis mencapai 0,662 dan penyesuaian \textit{prior-odds} menurunkan ECE dari 0,417 menjadi 0,055. Asal \textit{dataset} dapat ditebak sempurna dari audio, sehingga penurunan ini dibaca sebagai pergeseran domain. Triase \textit{conformal} merujuk 98,9\% pasien TB, tetapi spesifisitas biner masih sekitar 42\%. Prototipe ini merupakan alat bantu triase, bukan alat diagnosis, dan belum divalidasi secara prospektif.
 
@@ -25,7 +25,7 @@ Pembagian acak per klip menggelembungkan AUC tingkat pasien (TBscreen 0,974 menj
 \addcontentsline{toc}{chapter}{ABSTRACT}
 
 \begin{singlespace}
-\setlength{\parindent}{1.27cm}
+\setlength{\parindent}{1cm}
 \itshape
 \noindent
 Tuberculosis (TB) remains one of the deadliest infectious diseases, and about 2.2 million people who fell ill in 2025 were not diagnosed or notified. Confirmatory tests such as GeneXpert are scarce in primary care, so a cheap, sputum-free triage step is needed. Cough-sound classifiers are often reported as accurate, but they are rarely evaluated per patient, rarely tested on data from another country, and rarely calibrated.

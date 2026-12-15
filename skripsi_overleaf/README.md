@@ -10,3 +10,7 @@
 1. Buat proyek baru di Overleaf (**New Project** -> **Upload Project**).
 2. Unggah file `skripsi_overleaf.zip` langsung ke Overleaf.
 3. Pastikan **Compiler** pada menu kiri atas diatur ke `pdfLaTeX`, lalu klik **Recompile**.
+
+## Format
+Format mengikuti Pedoman Penulisan Usulan Penelitian, Skripsi dan Publikasi Karya Ilmiah UMY (Edisi Keenam, 2018).
+Daftar pustaka memakai biblatex + biber (gaya Harvard, maksimal 3 penulis); Overleaf menjalankan biber otomatis.

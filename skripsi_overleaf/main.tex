@@ -1,17 +1,22 @@
 \documentclass[12pt, a4paper, oneside]{report}
+% Format mengikuti Pedoman Penulisan Usulan Penelitian, Skripsi dan Publikasi
+% Karya Ilmiah UMY (Edisi Keenam, 2018), Bab IV "Tata Cara Penulisan".
 
 % --- Encoding & Bahasa ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[indonesian]{babel}
+\usepackage{csquotes}
 
-% --- Margin sesuai standar skripsi (4-3-3-3 cm) ---
-\usepackage[top=3cm, bottom=3cm, left=4cm, right=3cm]{geometry}
+% --- Margin: atas 4 cm, bawah 3 cm, kiri 4 cm, kanan 3 cm ---
+% Nomor halaman: 1,5 cm dari tepi atas (kanan atas) atau dari tepi bawah (tengah bawah).
+\usepackage[top=4cm, bottom=3cm, left=4cm, right=3cm,
+            headheight=15pt, headsep=2cm, footskip=1.5cm]{geometry}
 
-% --- Font & Spasi ---
-\usepackage{mathptmx} % Times New Roman
+% --- Huruf Times New Roman 12, jarak baris 2 spasi ---
+\usepackage{mathptmx}
 \usepackage{setspace}
-\onehalfspacing
+\doublespacing
 
 % --- Matematika, Tabel, & Gambar ---
 \usepackage{amsmath, amssymb}
@@ -20,41 +25,92 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{float}
-\usepackage{caption}
 \usepackage{tikz}
-\captionsetup{font=small, labelfont=bf}
+\usepackage{etoolbox}
 
-% --- Format Judul Bab & Subbab ---
-\usepackage{titlesec}
+% Isi tabel: Times New Roman 10, satu spasi.
+\AtBeginEnvironment{table}{\footnotesize\singlespacing}
+\AtBeginEnvironment{tabularx}{\footnotesize}
+
+% Judul tabel di atas tabel (huruf awal kapital, tebal, simetris);
+% judul gambar di bawah gambar (huruf kapital, simetris); keduanya satu spasi.
+\usepackage{caption}
+\DeclareCaptionTextFormat{kapital}{\MakeUppercase{#1}}
+\captionsetup{font={normalsize,stretch=1}, labelfont=bf, justification=centering, labelsep=space}
+\captionsetup[table]{name=Tabel, textfont=bf, position=top, skip=6pt}
+\captionsetup[figure]{name=Gambar, textformat=kapital, position=bottom}
+
+% --- Judul bab, subbab, sub-subbab ---
+% Bab: angka Romawi besar, huruf kapital 14 pt, tebal, simetris, tanpa titik.
+% Subbab: huruf kapital (A, B, C), 12 pt, tebal, tanpa titik.
+% Sub-subbab: angka Arab (1, 2, 3), diakhiri titik.
+% Anak sub-subbab: huruf kecil (a, b, c), diakhiri titik.
+\usepackage[explicit]{titlesec}
 \titleformat{\chapter}[display]
-  {\normalfont\bfseries\centering\large}
-  {BAB \Roman{chapter}}
-  {0pt}
-  {\MakeUppercase}
-\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+  {\normalfont\bfseries\centering\fontsize{14}{17}\selectfont}
+  {BAB \thechapter}{0pt}{\MakeUppercase{#1}}
+\titleformat{name=\chapter, numberless}[display]
+  {\normalfont\bfseries\centering\fontsize{14}{17}\selectfont}
+  {}{0pt}{\MakeUppercase{#1}}
+\titlespacing*{\chapter}{0pt}{-20pt}{24pt}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection.}{0.5em}{#1}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection.}{0.5em}{#1.}
+\titleformat{\subsubsection}{\normalfont\bfseries\normalsize}{\thesubsubsection.}{0.5em}{#1.}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
 
-\titleformat{\section}
-  {\normalfont\bfseries\normalsize}
-  {\thesection.}{0.5em}{}
-
-\titleformat{\subsection}
-  {\normalfont\bfseries\normalsize}
-  {\thesubsection.}{0.5em}{}
-
-% --- Penomoran Bab Romawi & Subbab Arab ---
+% --- Penomoran ---
 \renewcommand{\thechapter}{\Roman{chapter}}
-\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+% Tabel dan gambar: nomor bab (angka Arab) diikuti nomor urut dalam bab.
 \renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
 \renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+% Persamaan: angka Arab di dalam kurung, dekat tepi kanan.
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
 
-% --- Indentasi Paragraf ---
+% --- Nomor halaman ---
+% Bagian awal: Romawi kecil, tengah bawah. Bagian utama: Arab, pojok kanan atas;
+% halaman judul bab: tengah bawah (gaya plain yang dipakai otomatis oleh \chapter).
+\usepackage{fancyhdr}
+\fancypagestyle{utama}{\fancyhf{}\fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% --- Alinea baru menjorok 7 karakter (sekitar 1,27 cm) ---
 \usepackage{indentfirst}
-\setlength{\parindent}{1cm}
+\setlength{\parindent}{1.27cm}
 
-% --- Sitasi & Daftar Pustaka (APA Style) ---
-\usepackage{natbib}
-\bibliographystyle{apalike}
+% --- Sitasi & Daftar Pustaka (Harvard) ---
+% Di naskah: nama akhir dan tahun; lebih dari 2 penulis ditulis "et al.".
+% Di daftar pustaka: maksimal 3 penulis, lebih dari itu penulis pertama + "et al.";
+% urut abjad nama akhir; Nama, Inisial. Tahun. Judul. Jurnal volume (nomor): halaman.
+% Satu spasi di dalam entri, baris kedua menjorok 7 karakter.
+\usepackage[backend=biber, style=authoryear, natbib=true, language=english,
+            maxcitenames=2, mincitenames=1, maxbibnames=3, minbibnames=1,
+            uniquelist=false, uniquename=false, giveninits=true,
+            dashed=false, sorting=nyt, isbn=false, doi=true, url=true]{biblatex}
+\addbibresource{referensi/daftar_pustaka.bib}
+\DefineBibliographyStrings{english}{and={dan}, andothers={et\addabbrvspace al\adddot},
+  urlseen={diakses}}
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\DeclareDelimFormat{nameyeardelim}{\addcomma\space}
+\DeclareDelimFormat[bib]{nameyeardelim}{\addperiod\space}
+\renewbibmacro*{date+extradate}{%
+  \iffieldundef{labelyear}{}{%
+    \printtext{\iflabeldateisdate{\printdateextra}{\printlabeldateextra}}}}
+\renewbibmacro{in:}{\ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+\renewbibmacro*{volume+number+eid}{\printfield{volume}\printfield{number}}
+\DeclareFieldFormat{pages}{#1}
+\renewcommand*{\bibpagespunct}{\addcolon\space}
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibitemsep}{\baselineskip}
+\renewcommand*{\bibfont}{\normalfont\normalsize\singlespacing}
+
 \usepackage[hidelinks]{hyperref}
 
 % --- Judul Skripsi (dipakai di halaman judul dan pengesahan) ---
@@ -62,8 +118,9 @@
 
 \begin{document}
 
-% --- Halaman Awal (Nomor Romawi Kecil) ---
+% --- Bagian Awal (Romawi kecil, tengah bawah) ---
 \pagenumbering{roman}
+\pagestyle{plain}
 \input{bab/halaman_awal}
 
 \tableofcontents
@@ -75,9 +132,11 @@
 \input{bab/daftar_singkatan}
 \input{bab/intisari_abstract}
 
-% --- Isi Utama (Nomor Arab) ---
+% --- Bagian Utama (Arab, pojok kanan atas) ---
+\clearpage
 \pagenumbering{arabic}
 \setcounter{page}{1}
+\pagestyle{utama}
 
 \input{bab/bab1_pendahuluan}
 \input{bab/bab2_tinjauan_pustaka}
@@ -85,7 +144,6 @@
 % --- Daftar Pustaka ---
 \clearpage
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
-\renewcommand{\bibname}{DAFTAR PUSTAKA}
-\bibliography{referensi/daftar_pustaka}
+\printbibliography[title={DAFTAR PUSTAKA}]
 
 \end{document}

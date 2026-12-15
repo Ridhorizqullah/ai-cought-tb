@@ -1,7 +1,7 @@
 \chapter{PENDAHULUAN}
 \label{chap:pendahuluan}
 
-\section{Latar Belakang}
+\section{Latar Belakang Penelitian}
 \label{sec:latar_belakang}
 
 Tuberkulosis (TB) masih menjadi salah satu penyakit menular dengan beban terbesar di dunia. Laporan TB global terbaru dari \textit{World Health Organization} (WHO) mencatat 10,6 juta orang jatuh sakit karena TB pada tahun 2025, dan 1,13 juta di antaranya meninggal \citep{who2026global}. Padahal TB dapat dicegah dan diobati. Salah satu hambatan utamanya adalah diagnosis yang terlambat atau terlewat \citep{chowdary2026ai}.
@@ -12,28 +12,42 @@ Diagnosis TB saat ini bertumpu pada pemeriksaan dahak, seperti mikroskopis, kult
 
 Kondisi tersebut membuat fasilitas kesehatan membutuhkan cara untuk memilah siapa yang perlu segera menjalani tes konfirmasi. Tahap pemilahan ini disebut triase. WHO menetapkan profil produk target (\textit{target product profile}, TPP) untuk tes triase TB, yaitu tes yang tidak memakai dahak, cepat, murah, mudah digunakan, dengan sensitivitas di atas 90\% dan spesifisitas di atas 70\% \citep{sharma2024tbscreen, zimmer2022making}. Tes triase tidak menggantikan pemeriksaan laboratorium. Tugasnya adalah mengarahkan tes konfirmasi yang jumlahnya terbatas kepada orang yang paling membutuhkannya.
 
-Upaya deteksi dini dan pencegahan penularan penyakit juga sejalan dengan nilai ajaran Islam dalam menjaga keselamatan jiwa manusia (\textit{hifz al-nafs}). Allah SWT berfirman dalam Al-Qur'an Surah Al-Ma'idah ayat 32 bahwa barang siapa memelihara kehidupan seorang manusia, maka seolah-olah ia telah memelihara kehidupan manusia semuanya. Selain itu, Rasulullah SAW dalam hadis riwayat Muslim menegaskan bahwa setiap penyakit memiliki obat, sehingga ikhtiar medis melalui pengembangan teknologi triase yang cepat dan terjangkau merupakan bagian dari usaha menjaga kesehatan serta mencegah penularan TB di masyarakat.
+Upaya deteksi dini dan pencegahan penularan penyakit sejalan dengan nilai ajaran Islam dalam menjaga keselamatan jiwa manusia (\textit{hifz al-nafs}). Allah SWT berfirman dalam Al-Qur'an:
+
+\begin{quote}\singlespacing
+``\ldots{} Barang siapa memelihara kehidupan seorang manusia, maka seakan-akan dia telah memelihara kehidupan semua manusia \ldots'' (QS. Al-Ma'idah [5]: 32).
+\end{quote}
+
+Rasulullah SAW juga bersabda:
+
+\begin{quote}\singlespacing
+``Setiap penyakit ada obatnya. Apabila obat itu tepat untuk suatu penyakit, penyakit itu akan sembuh dengan izin Allah 'Azza wa Jalla'' (HR. Muslim no.~2204).
+\end{quote}
+
+\noindent Ayat dan hadis tersebut menegaskan bahwa ikhtiar menjaga kesehatan dan mencari jalan penyembuhan merupakan bagian dari ajaran Islam. Pengembangan teknologi triase yang cepat dan terjangkau termasuk ikhtiar tersebut, karena membantu menemukan pasien TB lebih awal sehingga pengobatan dapat segera dimulai dan penularan di masyarakat dapat dicegah.
 
 Batuk merupakan gejala TB paru yang paling umum. Suara batuk dapat direkam dengan perangkat yang sudah banyak dimiliki masyarakat, seperti ponsel pintar, tanpa bahan habis pakai dan tanpa tindakan invasif \citep{chowdary2026ai}. Kajian akustik batuk (\textit{acoustic epidemiology}) bersama pembelajaran mesin membuka kemungkinan untuk mendeteksi dan mengklasifikasikan batuk secara otomatis guna membantu skrining TB, meskipun pengembangan dan evaluasinya masih perlu dilanjutkan \citep{zimmer2022making}.
 
 Beberapa penelitian telah menguji gagasan ini. \citet{jember2023robust} menggunakan fitur \textit{Mel-frequency cepstral coefficient} (MFCC) dengan jaringan saraf tiruan dan \textit{support vector machine} untuk mendeteksi batuk serta membedakan batuk TB dari batuk non-TB. \citet{sharma2024tbscreen} merekam sekitar 33.000 batuk pasif dari 149 pasien TB dan 46 pasien penyakit pernapasan lain di Nairobi, Kenya, lalu melatih model ResNet18 berbasis \textit{scalogram} dengan sensitivitas validasi silang 0,70. \citet{prasetyo2025comparison} membandingkan rekaman batuk terarah dan rekaman batuk jangka panjang menggunakan model \textit{long short-term memory} (LSTM), dan menemukan bahwa jumlah data sangat memengaruhi kinerja model.
 
-Hasil yang menjanjikan tersebut belum cukup untuk penggunaan klinis. Tinjauan sistematis \citet{sahoo2026diagnostic} melaporkan akurasi gabungan yang tinggi, tetapi juga risiko bias yang tinggi, keragaman antarstudi yang besar, dan ketergantungan pada validasi internal. \citet{chowdary2026ai} mencatat bahwa hanya dua dari empat belas studi terbaru yang memenuhi batas sensitivitas dan spesifisitas WHO untuk dukungan diagnosis, dan sebagian besar dataset berasal dari sedikit negara. Hambatan lain yang mereka identifikasi adalah bias dataset, variasi kondisi perekaman, dan minimnya validasi prospektif. \citet{kafentzis2026tuberculosis} menambahkan bahwa pembagian data latih dan uji secara acak per rekaman dapat menempatkan batuk dari orang yang sama di kedua sisi. Karena batuk membawa ciri khas pemiliknya dan ciri mikrofon yang dipakai, kebocoran ini dapat membuat kinerja model terlihat lebih tinggi dari kemampuan sebenarnya.
+Hasil yang menjanjikan tersebut belum cukup untuk penggunaan klinis. Tinjauan sistematis \citet{sahoo2026diagnostic} melaporkan akurasi gabungan yang tinggi, tetapi juga risiko bias yang tinggi, keragaman antarstudi yang besar, dan ketergantungan pada validasi internal. \citet{chowdary2026ai} mencatat bahwa hanya dua dari empat belas studi terbaru yang memenuhi batas sensitivitas dan spesifisitas WHO untuk dukungan diagnosis, dan sebagian besar \textit{dataset} berasal dari sedikit negara. Hambatan lain yang mereka identifikasi adalah bias \textit{dataset}, variasi kondisi perekaman, dan minimnya validasi prospektif. \citet{kafentzis2026tuberculosis} menambahkan bahwa pembagian data latih dan uji secara acak per rekaman dapat menempatkan batuk dari orang yang sama di kedua sisi. Karena batuk membawa ciri khas pemiliknya dan ciri mikrofon yang dipakai, kebocoran ini dapat membuat kinerja model terlihat lebih tinggi dari kemampuan sebenarnya.
 
-Masalah juga muncul pada data dan pada cara keluaran model dibaca. \citet{prasetyo2025comparison} menyebut kualitas label sebagai salah satu aspek kualitas data yang menentukan mutu model. \citet{sharma2024tbscreen} mengingatkan bahwa perbedaan kebisingan lingkungan antara kelompok pasien dan kelompok pembanding dapat ikut dipelajari oleh model. Masalah yang sama muncul ketika data berasal dari negara, perangkat, dan protokol perekaman yang berbeda: model dapat mempelajari ciri sumber data, bukan ciri penyakit, sehingga kinerjanya turun saat dipakai di tempat lain. Karena sebagian besar dataset batuk TB berasal dari sedikit negara dan kondisi perekamannya beragam \citep{chowdary2026ai}, kemampuan model untuk berpindah lokasi perlu diuji secara langsung, bukan diasumsikan. Dari sisi keluaran, \citet{kafentzis2026tuberculosis} menekankan bahwa skor model perlu dikalibrasi agar dapat dibaca sebagai peluang risiko, dan bahwa sistem skrining sebaiknya menyertakan informasi ketidakpastian untuk mendukung keputusan bertingkat.
+Masalah juga muncul pada data dan pada cara keluaran model dibaca. \citet{prasetyo2025comparison} menyebut kualitas label sebagai salah satu aspek kualitas data yang menentukan mutu model. \citet{sharma2024tbscreen} mengingatkan bahwa perbedaan kebisingan lingkungan antara kelompok pasien dan kelompok pembanding dapat ikut dipelajari oleh model. Masalah yang sama muncul ketika data berasal dari negara, perangkat, dan protokol perekaman yang berbeda: model dapat mempelajari ciri sumber data, bukan ciri penyakit, sehingga kinerjanya turun saat dipakai di tempat lain. Karena sebagian besar \textit{dataset} batuk TB berasal dari sedikit negara dan kondisi perekamannya beragam \citep{chowdary2026ai}, kemampuan model untuk berpindah lokasi perlu diuji secara langsung, bukan diasumsikan. Dari sisi keluaran, \citet{kafentzis2026tuberculosis} menekankan bahwa skor model perlu dikalibrasi agar dapat dibaca sebagai peluang risiko, dan bahwa sistem skrining sebaiknya menyertakan informasi ketidakpastian untuk mendukung keputusan bertingkat.
 
-Dari uraian tersebut, kinerja model suara batuk TB ditentukan juga oleh cara evaluasi, asal data, dan bentuk keluaran yang dipakai di fasilitas kesehatan, bukan oleh arsitektur model saja. Pustaka yang dikaji dalam tugas akhir ini umumnya membahas aspek-aspek tersebut secara terpisah: ada yang berfokus pada arsitektur model, ada yang pada protokol evaluasi, dan ada yang pada kalibrasi serta ketidakpastian.
+Dari uraian tersebut, kinerja model suara batuk TB ditentukan juga oleh cara evaluasi, asal data, dan bentuk keluaran yang dipakai di fasilitas kesehatan, bukan oleh arsitektur model saja. Pustaka yang dikaji dalam penelitian ini umumnya membahas aspek-aspek tersebut secara terpisah: ada yang berfokus pada arsitektur model, ada yang pada protokol evaluasi, dan ada yang pada kalibrasi serta ketidakpastian.
 
 Oleh karena itu, masih diperlukan penelitian yang menguji aspek-aspek tersebut dalam satu rangkaian yang sama. Rangkaian ini mencakup evaluasi per pasien, perbandingan fitur dan arsitektur dengan protokol yang seragam, pengujian pada data dari negara lain, kalibrasi probabilitas, serta keluaran triase yang mempertimbangkan ketidakpastian. Klaim ini dibatasi pada pustaka yang dikaji, sehingga bukan klaim kebaruan mutlak.
 
-Tugas akhir ini merancang prototipe aplikasi Android untuk membantu triase awal TB dari rekaman suara batuk dan jawaban pertanyaan gejala singkat. Dataset TBscreen dari Kenya \citep{sharma2024tbscreen} digunakan untuk pengembangan model, sedangkan dataset CIDRZ dari Zambia digunakan sebagai validasi eksternal tanpa pelatihan ulang. Seluruh evaluasi memakai pembagian data per pasien. Agar sinyal TB dapat dipisahkan dari faktor pembaur, kinerja model juga dibandingkan dengan pembanding tanpa audio, yaitu tebakan berdasarkan kohort pengambilan data, klinik asal, dan asal dataset. Penelitian ini membandingkan fitur MFCC dan \textit{Mel-spectrogram} pada model CNN, ResNet, dan BiLSTM berukuran kecil, dengan \textit{histogram-based gradient boosting} (HGB) sebagai pembanding. Penelitian ini juga menguji pembersihan label pada data latih, kalibrasi probabilitas, dan pembagian hasil ke dalam tiga zona tindak lanjut: Hijau, Kuning, dan Merah.
+Penelitian ini merancang prototipe aplikasi Android untuk membantu triase awal TB dari rekaman suara batuk dan jawaban pertanyaan gejala singkat. Dataset TBscreen dari Kenya \citep{sharma2024tbscreen} digunakan untuk pengembangan model, sedangkan \textit{dataset} CIDRZ dari Zambia digunakan sebagai validasi eksternal tanpa pelatihan ulang. Seluruh evaluasi memakai pembagian data per pasien. Agar sinyal TB dapat dipisahkan dari faktor pembaur, kinerja model juga dibandingkan dengan pembanding tanpa audio, yaitu tebakan berdasarkan kohort pengambilan data, klinik asal, dan asal \textit{dataset}. Penelitian ini membandingkan fitur MFCC dan \textit{Mel-spectrogram} pada model CNN, ResNet, dan BiLSTM berukuran kecil, dengan \textit{histogram-based gradient boosting} (HGB) sebagai pembanding. Penelitian ini juga menguji pembersihan label pada data latih, kalibrasi probabilitas, dan pembagian hasil ke dalam tiga zona tindak lanjut: Hijau, Kuning, dan Merah.
 
 Prototipe ini diposisikan sebagai alat bantu triase, bukan alat diagnosis. Keluarannya dimaksudkan untuk membantu petugas menentukan siapa yang perlu didahulukan untuk tes konfirmasi. Kontribusi yang diharapkan adalah gambaran yang jujur tentang kemampuan dan batas model suara batuk ketika diuji per pasien dan lintas negara, serta aplikasi Android yang menampilkan keluaran triase tiga zona sebagai prototipe untuk dikembangkan lebih lanjut.
 
-\section{Rumusan Masalah}
+\section{Rumusan Masalah Penelitian}
 \label{sec:rumusan_masalah}
 
-Model klasifikasi suara batuk TB sering dilaporkan berkinerja tinggi, tetapi belum jelas apakah kinerja itu bertahan pada pasien baru, pada data negara lain, dan saat keluarannya dipakai untuk keputusan triase. Akibatnya, belum jelas apakah model yang tampak akurat itu benar-benar dapat membantu petugas memilah siapa yang perlu tes konfirmasi lebih dulu. Rumusan masalah tugas akhir ini adalah sebagai berikut.
+Model klasifikasi suara batuk TB sering dilaporkan berkinerja tinggi, tetapi belum jelas apakah kinerja itu bertahan pada pasien baru, pada data negara lain, dan saat keluarannya dipakai untuk keputusan triase. Akibatnya, belum jelas apakah model yang tampak akurat itu benar-benar dapat membantu petugas memilah siapa yang perlu tes konfirmasi lebih dulu. Rumusan masalah penelitian ini adalah sebagai berikut.
+
+\subsection{Pertanyaan Penelitian}
 
 \begin{enumerate}
     \item Seberapa besar selisih kinerja klasifikasi TB tingkat pasien antara pembagian data acak per klip dan pembagian per ID pasien (\textit{GroupKFold})?
@@ -43,21 +57,23 @@ Model klasifikasi suara batuk TB sering dilaporkan berkinerja tinggi, tetapi bel
     \item Apakah aplikasi Android yang dibangun dapat menampilkan skor risiko, ketidakpastian, dan zona triase yang sesuai dengan keluaran model di komputer, serta menjalankan fungsi utamanya pada perangkat uji?
 \end{enumerate}
 
-\section{Batasan Masalah}
+\subsection{Batasan Masalah}
 \label{sec:batasan_masalah}
 
+Rumusan masalah tersebut dibatasi sebagai berikut.
+
 \begin{enumerate}
-    \item \textbf{Ekonomi.} Biaya tidak boleh melebihi Rp1.000.000, terbatas pada penyimpanan data dan internet. Tidak ada pembelian perangkat keras. Pengolahan memakai komputer yang sudah tersedia, dataset publik gratis, dan perangkat lunak sumber terbuka (Python, \textit{scikit-learn}, PyTorch, ONNX).
-    \item \textbf{Etika.} Hanya data sekunder publik tanpa identitas pasien, sesuai ketentuan penggunaan tiap dataset. Tidak ada pengambilan data pada pasien baru.
+    \item \textbf{Ekonomi.} Biaya tidak boleh melebihi Rp1.000.000, terbatas pada penyimpanan data dan internet. Tidak ada pembelian perangkat keras. Pengolahan memakai komputer yang sudah tersedia, \textit{dataset} publik gratis, dan perangkat lunak sumber terbuka (Python, \textit{scikit-learn}, PyTorch, ONNX).
+    \item \textbf{Etika.} Hanya data sekunder publik tanpa identitas pasien, sesuai ketentuan penggunaan tiap \textit{dataset}. Tidak ada pengambilan data pada pasien baru.
     \item \textbf{Kesehatan dan keselamatan.} Prototipe hanya alat bantu triase, bukan alat diagnosis. Keluarannya tidak boleh dipakai untuk menyingkirkan TB tanpa tes konfirmasi (BTA atau GeneXpert), dan belum divalidasi secara prospektif di fasilitas kesehatan.
-    \item \textbf{Data.} Pengembangan memakai TBscreen Kenya (123 pasien dengan audio) dan validasi eksternal memakai CIDRZ Zambia (364 pasien dengan rekaman dan label TB). Label mengikuti anotasi masing-masing dataset. Pada TBscreen, label TB sangat terkait kohort pengambilan data (dari 149 pasien terdaftar, kohort A berisi 103 pasien TB dan 7 non-TB, kohort C berisi 39 non-TB), sehingga hasil di dalam TBscreen dibaca bersama pembanding berbasis kohort dan tidak dianggap bukti bahwa model mendeteksi TB.
-    \item \textbf{Teknis.} Model \textit{neural} maksimal 100.000 parameter dan dilatih dari awal tanpa model prapelatihan. Gejala klinis dibatasi pada sembilan variabel di metadata CIDRZ; TBscreen hanya menyediakan enam di antaranya. Aplikasi Android dibatasi pada prototipe demo dengan empat fungsi: perekaman batuk, pengisian gejala singkat, tampilan skor risiko beserta ketidakpastian dan zona, serta penafian bahwa keluarannya bukan diagnosis. Aplikasi diuji dengan rekaman dari dataset, bukan pada pasien, dan tidak dirilis ke toko aplikasi. Platform lain, seperti iOS, tidak termasuk.
+    \item \textbf{Data.} Pengembangan memakai TBscreen Kenya (123 pasien dengan audio) dan validasi eksternal memakai CIDRZ Zambia (364 pasien dengan rekaman dan label TB). Label mengikuti anotasi masing-masing \textit{dataset}. Pada TBscreen, label TB sangat terkait kohort pengambilan data (dari 149 pasien terdaftar, kohort A berisi 103 pasien TB dan 7 non-TB, kohort C berisi 39 non-TB), sehingga hasil di dalam TBscreen dibaca bersama pembanding berbasis kohort dan tidak dianggap bukti bahwa model mendeteksi TB.
+    \item \textbf{Teknis.} Model \textit{neural} maksimal 100.000 parameter dan dilatih dari awal tanpa model prapelatihan. Gejala klinis dibatasi pada sembilan variabel di metadata CIDRZ; TBscreen hanya menyediakan enam di antaranya. Aplikasi Android dibatasi pada prototipe demo dengan empat fungsi: perekaman batuk, pengisian gejala singkat, tampilan skor risiko beserta ketidakpastian dan zona, serta penafian bahwa keluarannya bukan diagnosis. Aplikasi diuji dengan rekaman dari \textit{dataset}, bukan pada pasien, dan tidak dirilis ke toko aplikasi. Platform lain, seperti iOS, tidak termasuk.
 \end{enumerate}
 
-\section{Tujuan Tugas Akhir}
+\section{Tujuan Penelitian}
 \label{sec:tujuan_tugas_akhir}
 
-Tugas akhir ini bertujuan merancang dan mengevaluasi prototipe aplikasi Android untuk triase awal TB dari suara batuk dan gejala klinis singkat, dengan spesifikasi pada Tabel~\ref{tab:spesifikasi_prototipe}.
+Penelitian ini bertujuan merancang dan mengevaluasi prototipe aplikasi Android untuk triase awal TB dari suara batuk dan gejala klinis singkat, dengan spesifikasi pada Tabel~\ref{tab:spesifikasi_prototipe}.
 
 \begin{table}[htbp]
 \centering
@@ -85,11 +101,11 @@ Tujuan penelitian ini adalah sebagai berikut.
     \item Menguji aplikasi Android, yaitu kesesuaian skor risiko, ketidakpastian, dan zona dengan keluaran model di komputer, serta kelancaran fungsi utamanya pada perangkat uji.
 \end{enumerate}
 
-\section{Manfaat Tugas Akhir}
+\section{Manfaat Penelitian}
 \label{sec:manfaat_tugas_akhir}
 
 \begin{enumerate}
-    \item \textbf{Manfaat teoretis (pengembangan ilmu).} Tugas akhir ini memberi acuan evaluasi model suara batuk TB yang bebas kebocoran pasien dan teruji lintas negara, mencakup pengaruh pembersihan \textit{noisy label}, kalibrasi probabilitas, dan kuantifikasi ketidakpastian sebagai landasan bagi penelitian lanjutan.
+    \item \textbf{Manfaat teoretis (pengembangan ilmu).} Penelitian ini memberi acuan evaluasi model suara batuk TB yang bebas kebocoran pasien dan teruji lintas negara, mencakup pengaruh pembersihan \textit{noisy label}, kalibrasi probabilitas, dan kuantifikasi ketidakpastian sebagai landasan bagi penelitian lanjutan.
     \item \textbf{Manfaat praktis.} Prototipe aplikasi Android beserta skor risiko terkalibrasi dan tiga zona tindak lanjut dapat dimanfaatkan sebagai alat bantu awal bagi pengembang maupun tenaga kesehatan untuk menyaring kasus suspek TB sebelum pemeriksaan laboratorium, setelah melalui validasi prospektif.
     \item \textbf{Manfaat untuk pengambilan keputusan dan kebijakan.} Hasil evaluasi kinerja, kalibrasi ambang, dan rancangan triase tiga zona dapat menjadi bahan pertimbangan bagi pengelola fasilitas kesehatan maupun pembuat kebijakan dalam memprioritaskan alokasi tes konfirmasi (seperti BTA dan GeneXpert) secara lebih tepat sasaran.
 \end{enumerate}
@@ -97,17 +113,14 @@ Tujuan penelitian ini adalah sebagai berikut.
 \section{Sistematika Penulisan}
 \label{sec:sistematika_penulisan}
 
-\subsection{Bab I}
-Bab ini memuat latar belakang, rumusan masalah, batasan masalah, tujuan, manfaat, dan sistematika penulisan tugas akhir.
+Penelitian ini disusun dalam lima bab sebagai berikut.
 
-\subsection{Bab II}
-Bab ini memuat tinjauan pustaka dan dasar teori: penelitian terdahulu tentang klasifikasi suara batuk TB, serta teori tentang ekstraksi fitur, model klasifikasi, kalibrasi, dan ketidakpastian.
+\textbf{Bab I Pendahuluan} memuat latar belakang penelitian, rumusan masalah dan batasannya, tujuan penelitian, manfaat penelitian, serta sistematika penulisan.
 
-\subsection{Bab III}
-Bab ini menjelaskan metode tugas akhir: dataset, alur praproses dan pelatihan, protokol evaluasi per pasien dan lintas negara, rancangan keluaran triase tiga zona, serta perancangan aplikasi Android.
+\textbf{Bab II Tinjauan Pustaka} memuat penelitian terdahulu tentang klasifikasi suara batuk TB serta dasar teori tentang ekstraksi fitur, model klasifikasi, kalibrasi, dan ketidakpastian.
 
-\subsection{Bab IV}
-Bab ini menyajikan hasil pengujian model dan aplikasi beserta pembahasannya untuk tiap tujuan, serta perbandingan dengan penelitian terdahulu.
+\textbf{Bab III Metode Penelitian} menjelaskan \textit{dataset}, alur praproses dan pelatihan, protokol evaluasi per pasien dan lintas negara, rancangan keluaran triase tiga zona, serta perancangan aplikasi Android.
 
-\subsection{Bab V}
-Bab ini memuat kesimpulan yang menjawab tiap tujuan dan saran untuk penelitian lanjutan.
+\textbf{Bab IV Hasil Penelitian dan Pembahasan} menyajikan hasil pengujian model dan aplikasi beserta pembahasannya untuk setiap tujuan, serta perbandingannya dengan penelitian terdahulu.
+
+\textbf{Bab V Simpulan, Keterbatasan Penelitian, dan Saran} memuat simpulan yang menjawab setiap tujuan, keterbatasan penelitian, dan saran untuk penelitian lanjutan.

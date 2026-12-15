@@ -1,7 +1,7 @@
 # Rekap Hasil Eksperimen Final — Alat Bantu Triase Skrining Batuk TB Berbasis AI
 
 **Dataset Pengembangan Utama:** TBscreen Kenya (`123` pasien ber-`.wav`: `87` TB, `36` non-TB; `27.309` klip batuk pasif)  
-**Dataset Validasi Eksternal:** CIDRZ Zambia (`364` pasien: `60` TB, `304` non-TB; `31.793` klip)  
+**Dataset Validasi Eksternal:** CIDRZ Zambia (`364` pasien: `60` TB, `304` non-TB; `30.680` klip)  
 **Protokol Evaluasi:** *Cougher-independent* 5-fold `StratifiedGroupKFold` berbasis ID pasien, CI 95% bootstrap atas pasien (1.000 ulangan), validasi eksternal *zero-refit*.  
 **Sumber Data:** `hasil/csv/progres*.csv` | **Grafik:** `hasil/grafik/{png,svg,pdf}/` (14 gambar 300 dpi)
 
@@ -15,21 +15,39 @@ Sumber: `hasil/csv/progres1_bocor_dan_perangkat.csv` | Grafik: `grafik_leakage.p
 |---|---|---:|---|---:|
 | **TBscreen Kenya** | Acak per klip (bocor) | 123 (87) | `0,974` `[0,942–0,995]` | — |
 | **TBscreen Kenya** | **`GroupKFold` per pasien** | 123 (87) | **`0,750`** `[0,655–0,841]` | **`-0,224`** |
-| **CIDRZ Zambia** | Acak per klip (bocor) | 364 (60) | `0,916` `[0,879–0,951]` | — |
-| **CIDRZ Zambia** | **`GroupKFold` per pasien** | 364 (60) | **`0,699`** `[0,629–0,772]` | **`-0,217`** |
+| **CIDRZ Zambia** | Acak per klip (bocor) | 364 (60) | `0,915` `[0,876–0,950]` | — |
+| **CIDRZ Zambia** | **`GroupKFold` per pasien** | 364 (60) | **`0,746`** `[0,683–0,813]` | **`-0,169`** |
 
 **Evaluasi per perangkat di TBscreen (`dalam_perangkat`, GroupKFold):**
 - `pixel` (smartphone): `0,750` `[0,653–0,840]` (`119` pasien)
 - `yeti` (kondensor): `0,739` `[0,630–0,844]` (`106` pasien)
 - `codec` (boundary): `0,704` `[0,598–0,804]` (`114` pasien)
 
-**Kesimpulan RQ1:** Split acak per klip menimbulkan inflasi palsu sebesar `+0,217` s.d. `+0,224` akibat *speaker/channel leakage*, sehingga evaluasi wajib dikunci berdasarkan ID pasien.
+**Evaluasi per perangkat di Zambia (`dalam_perangkat`, GroupKFold):**
+- `recorder`: `0,650` `[0,558–0,744]` (`245` pasien)
+- `phoneA`: `0,671` `[0,592–0,747]` (`336` pasien)
+- `phoneB`: `0,750` `[0,680–0,815]` (`347` pasien)
+- `phoneC`: `0,689` `[0,625–0,758]` (`355` pasien)
+
+**Kesimpulan RQ1:** Split acak per klip menimbulkan inflasi palsu sebesar `+0,169` (Zambia) s.d. `+0,224` (TBscreen) akibat *speaker/channel leakage*, sehingga evaluasi wajib dikunci berdasarkan ID pasien.
+
+### Pembanding Pembaur (tanpa audio)
+
+Sumber: `hasil/csv/progres12_pembanding_pembaur.csv`, `progres1_bocor_dan_perangkat.csv`
+
+| Pembanding | Dataset | Pasien | AUC Pasien |
+|---|---|---:|---|
+| Tebak TB dari kohort pengambilan data | TBscreen Kenya | 123 | `0,917` |
+| Tebak TB dari klinik asal | CIDRZ Zambia | 364 | `0,612` |
+| Tebak asal dataset (Kenya vs Zambia) dari fitur audio | Gabungan | 487 | `1,000` |
+
+Di TBscreen, kohort saja (`0,917`) sudah lebih baik daripada model audio (`0,750`), sehingga hasil di dalam TBscreen **tidak cukup** sebagai bukti bahwa model "mendengar TB". Bukti itu diambil dari Zambia, yang pembaurnya lemah (klinik saja `0,612`) sementara model audio mencapai `0,746`. Karena fitur audio memisahkan kedua dataset dengan sempurna (`1,000`), setiap hasil gabungan atau lintas negara wajib dibaca bersama angka ini.
 
 ---
 
 ## 2. RQ2 — Perbandingan Fitur (MFCC vs Mel) & Arsitektur (CNN, ResNet, BiLSTM vs HGB)
 
-Sumber: `hasil/csv/progres4_kombinasi_model.csv` | Grafik: `heatmap_model_vs_fitur.png`, `perbandingan_semua_model.png`
+Sumber: `hasil/csv/progres4_kombinasi_model.csv`, `progres3_lintas_negara.csv` | Grafik: `heatmap_model_vs_fitur.png`, `perbandingan_semua_model.png`
 
 | Peringkat | Fitur + Model | Parameter | AUC Pasien [CI 95%] | Sens | Spes | Catatan |
 |---:|---|---:|---|---:|---:|---|
@@ -47,7 +65,7 @@ Sumber: `hasil/csv/progres4_kombinasi_model.csv` | Grafik: `heatmap_model_vs_fit
 
 ## 3. RQ3 — Generalisasi Lintas Negara & Fusi Gejala Klinis
 
-Sumber: `hasil/csv/progres3_lintas_negara.csv`, `progres7_fusi_klinis.csv`, `progres11_transfer_kalibrasi.csv` | Grafik: `cross_country.png`, `audio_vs_clinical_vs_fusion.png`
+Sumber: `hasil/csv/progres3_lintas_negara.csv`, `progres7_fusi_klinis.csv`, `progres11_transfer_kalibrasi.csv`, `progres12_pembanding_pembaur.csv` | Grafik: `cross_country.png`, `audio_vs_clinical_vs_fusion.png`
 
 | Skenario | Latih → Uji | Pasien (TB) | AUC Pasien [CI 95%] | Keterangan |
 |---|---|---:|---|---|
@@ -58,7 +76,12 @@ Sumber: `hasil/csv/progres3_lintas_negara.csv`, `progres7_fusi_klinis.csv`, `pro
 | Fusi Klinis (TBscreen) | **Fusi (Audio + Klinis)** | 123 (87) | **`0,741`** `[0,642–0,837]` | Sens `0,690`, Spes `0,694` |
 | **Fusi Transfer (zero-refit)** | **TBscreen → Zambia** | 364 (60) | **`0,662`** | `PR-AUC = 0,257` |
 
-**Kesimpulan RQ3:** Terdapat *domain shift* antar-negara dan perangkat yang kuat pada sinyal audio murni (`0,570`). Penggabungan gejala klinis membantu menjaga stabilitas saat transfer lintas negara (`0,662`).
+**Kesimpulan RQ3 (temuan, bukan kegagalan):** hasil lintas negara dibaca sebagai alur tiga langkah.
+1. **Audio saja tidak pindah negara.** Model yang baik di dalam dataset (TBscreen `0,750`, Zambia `0,746`) turun ke `0,570` (TBscreen → Zambia) dan `0,613` (Zambia → TBscreen); standardisasi per sumber tidak menolong (`0,581` / `0,594`). Ini konsisten dengan pembeda asal dataset `1,000`: fitur audio lebih banyak menangkap perbedaan perangkat dan lingkungan rekam daripada TB.
+2. **Fusi gejala klinis memulihkan sebagian.** Model fusi TBscreen yang ditransfer tanpa pelatihan ulang ke Zambia mencapai `0,662`.
+3. **Kalibrasi *prior-odds* membuat probabilitasnya bisa dipakai.** ECE transfer turun dari `0,417` ke `0,055` (lihat RQ4C).
+
+Pola ini sejalan dengan meta-analisis Sahoo dkk. (2026, *Front. Artif. Intell.*), yang mencatat bahwa akurasi AI batuk-TB yang dilaporkan umumnya berasal dari validasi eksternal yang terkurasi atau terbatas, sehingga generalisasi ke perangkat dan lingkungan rekam yang berbeda masih menjadi pertanyaan terbuka. Uji lintas negara di sini menjawab pertanyaan itu secara langsung.
 
 ---
 
@@ -102,7 +125,7 @@ Sumber: `hasil/csv/progres8_zona.csv`, `progres11_transfer_kalibrasi.csv` | Graf
 ---
 
 ## 5. Ringkasan Keterbatasan untuk Bab 4 & Bab 5
-1. **Pembaur kohort TBscreen:** Kohort A didominasi TB (103/110) dan Kohort C seluruhnya non-TB (0/39), dengan prevalensi sampel ber-`.wav` `70,7%`.
+1. **Pembaur kohort TBscreen:** Kohort A didominasi TB dan Kohort C seluruhnya non-TB; pada 123 pasien ber-`.wav` (prevalensi `70,7%`), menebak dari kohort saja sudah memberi AUC `0,917`, lebih tinggi dari model audio (`0,750`). Karena itu klaim "model mendengar TB" bersandar pada Zambia (model `0,746` vs klinik saja `0,612`).
 2. **Spesifisitas biner (~42%):** Belum memenuhi target WHO TPP 70%, sehingga sebagian kasus ditampung di Zona Kuning untuk perekaman ulang/konsultasi.
 3. **Kenaikan *Confident Learning* (`+0,006`):** Bersifat marjinal dan belum signifikan secara statistik pada $N=123$.
 4. **Penurunan sensitivitas rujukan saat transfer *Prior-Odds* ke Zambia (`0,883 → 0,783`):** Terjadi akibat *domain shift* lintas negara, sehingga kalibrasi ambang lokal tetap dibutuhkan sebelum penerapan lapangan.

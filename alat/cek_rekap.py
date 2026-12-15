@@ -15,7 +15,12 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from konfigurasi.jalur import HASIL, HASIL_CSV
 
-ABAIKAN: set[str] = set()   # angka turunan (mis. selisih) yang memang tidak ada di CSV
+# Angka turunan yang memang tidak ada di CSV (selisih dua angka yang masing-masing tertelusur):
+ABAIKAN: set[str] = {
+    "-0,224", "0,224",   # RQ1 TBscreen: 0,974 - 0,750 (progres1)
+    "-0,169", "0,169",   # RQ1 Zambia: 0,915 - 0,746 (progres1)
+    "-0,065", "-0,077", "-0,097",   # RQ4B derau: AUC per SNR - AUC bersih 0,683 (progres9)
+}
 
 _BACKTICK = re.compile(r"`([^`]*)`")
 _ANGKA = re.compile(r"-?\b0,\d{3}\b")

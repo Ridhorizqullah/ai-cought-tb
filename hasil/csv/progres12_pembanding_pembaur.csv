@@ -1,4 +1,4 @@
-pembanding,dataset,n_pasien,auc
-tebak kohort,tbscreen,123,0.9166666666666667
-tebak klinik,zambia,364,0.6120065789473685
-tebak asal dataset,gabungan,487,1.0
+pembanding,dataset,n_pasien,auc,versi_praproses
+tebak kohort,tbscreen,123,0.9166666666666667,v448432
+tebak klinik,zambia,364,0.6120065789473685,v448432
+tebak asal dataset,gabungan,487,1.0,v448432

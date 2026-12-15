@@ -1,0 +1,137 @@
+\chapter{TINJAUAN PUSTAKA DAN DASAR TEORI}
+\label{chap:tinjauan_pustaka}
+
+\section{Tinjauan Pustaka}
+\label{sec:tinjauan_pustaka}
+
+Delapan publikasi terbitan 2022 sampai 2026 ditinjau dalam bab ini. Publikasi tersebut dikelompokkan menjadi tiga: deteksi dan klasifikasi suara batuk, kajian sistematis tentang kualitas bukti, serta protokol evaluasi dan keluaran model. Tiap penelitian dibahas menurut masalah yang dikerjakan, kontribusinya, serta keunggulan dan keterbatasannya.
+
+\subsection{Deteksi dan Klasifikasi Suara Batuk}
+
+\citet{barata2023nighttime} meneliti pemantauan batuk malam hari di bangsal tanpa alat yang menempel pada pasien. Mereka memvalidasi sistem pemantau batuk waktu nyata berbasis ponsel pintar pada 9 pasien pneumonia selama 72 jam. Sensitivitasnya 72--82\% dan spesifisitasnya 99\%. Keunggulannya adalah pemantauan berkelanjutan memakai perangkat yang mudah didapat. Keterbatasannya, sistem ini baru menghitung kejadian batuk dan belum membedakan batuk akibat TB dari penyakit pernapasan lain.
+
+\citet{jember2023robust} membangun sistem dua tahap. Tahap pertama mendeteksi segmen batuk dengan akurasi 98,2\% (F1 98,1\%). Tahap kedua membedakan batuk TB dari non-TB memakai fitur MFCC dan jaringan saraf tiruan, dengan akurasi 92,3\% (F1 87,7\%). Keunggulannya adalah pemisahan deteksi batuk dari klasifikasi, sehingga rekaman panjang tidak perlu dipotong manual. Keterbatasannya, pengujian bertumpu pada satu sumber data, sehingga kemampuan generalisasi ke populasi dan perangkat lain belum diketahui.
+
+\citet{sharma2024tbscreen} merekam sekitar 33.000 batuk pasif dan 1.600 batuk paksa dari 149 pasien TB dan 46 pasien penyakit pernapasan lain di Nairobi, Kenya. Model ResNet18 yang dilatih pada \textit{scalogram} mencapai sensitivitas validasi silang 0,70 ($\pm$0,11). ROC-AUC naik menjadi 0,87--0,89 pada pasien dengan beban bakteri tinggi atau kavitas paru. Keunggulannya adalah dataset terkontrol dengan kelompok pembanding berpenyakit pernapasan. Keterbatasannya, sensitivitas 0,70 belum memadai untuk triase, data hanya dari satu negara, dan perbedaan kebisingan lingkungan antarkelompok dapat ikut dipelajari model.
+
+\citet{prasetyo2025comparison} membandingkan batuk terarah (\textit{solicited}, 9.232 sampel) dan batuk jangka panjang (\textit{longitudinal}, 647.060 sampel) pada dataset CODA TB dengan model LSTM dan \textit{Mel-spectrogram}. Kinerja naik dari 79\% menjadi 91\% ketika seluruh data jangka panjang dipakai. Keunggulannya, penelitian ini menunjukkan bahwa jumlah data sangat memengaruhi kinerja. Keterbatasannya, hanya satu arsitektur yang diuji dan data dibagi acak (90/10), sehingga batuk dari orang yang sama dapat berada di data latih dan data uji.
+
+\subsection{Kajian tentang Kualitas Bukti}
+
+\citet{zimmer2022making} menguraikan bagaimana analisis suara batuk berbasis kecerdasan buatan (\textit{acoustic epidemiology}) dapat mendukung alur penanganan TB, termasuk skrining awal. Tulisan ini merupakan kajian konseptual, sehingga tidak melaporkan model baru. Kontribusinya adalah kerangka tempat suara batuk berperan sebagai alat penyaring, dengan catatan bahwa pengembangan dan evaluasinya masih perlu dilanjutkan.
+
+\citet{sahoo2026diagnostic} melakukan tinjauan sistematis dan meta-analisis terhadap 7 studi. Sensitivitas gabungan 91\% (CI 95\% 88--94\%), spesifisitas gabungan 89\% (CI 95\% 85--92\%), dan AUC 0,9539. Penilaian dengan QUADAS-AI menunjukkan risiko bias tinggi (terutama pada seleksi pasien), keragaman antarstudi yang besar, dan minimnya validasi eksternal multisenter. Angka yang tinggi itu karenanya perlu dibaca hati-hati.
+
+\citet{chowdary2026ai} menyusun tinjauan teknis analisis batuk berbasis kecerdasan buatan untuk triase dan diagnosis TB. Dari empat belas studi terbaru, hanya dua yang memenuhi batas sensitivitas dan spesifisitas WHO untuk dukungan diagnosis, dan sebagian besar dataset berasal dari sedikit negara. Hambatan translasi klinis yang mereka catat adalah bias dataset, variasi mikrofon dan lingkungan perekaman, minimnya validasi prospektif, dan kurangnya bukti pada TB stadium awal. Keterbatasannya, tinjauan ini tidak menguji ulang model, jadi saran perbaikannya belum teruji pada satu alur eksperimen.
+
+\subsection{Protokol Evaluasi dan Keluaran Model}
+
+\citet{kafentzis2026tuberculosis} menyatakan bahwa perbandingan antarstudi sulit dilakukan karena dataset, fitur, dan protokol validasi berbeda. Mereka menekankan evaluasi yang bebas kebocoran pasien (\textit{cougher-independent}), penggabungan variabel klinis, kalibrasi skor, dan kuantifikasi ketidakpastian untuk mendukung keputusan bertingkat. Karena batuk membawa ciri pemiliknya dan ciri mikrofon, pembagian acak per rekaman dapat melebih-lebihkan kinerja. Keterbatasannya, penelitian ini bertumpu pada satu \textit{benchmark} dan tidak menguji generalisasi lintas negara.
+
+\subsection{Ringkasan dan Peluang Penelitian}
+
+Tabel~\ref{tab:ringkasan_literatur} merangkum penelitian yang ditinjau. Tidak satu pun dari kedelapan publikasi menggabungkan evaluasi per pasien, pengujian pada data dari negara lain, kalibrasi probabilitas, dan keluaran triase yang mempertimbangkan ketidakpastian dalam satu alur. Itulah celah yang ditempati tugas akhir ini. Klaim ini dibatasi pada pustaka yang dikaji.
+
+\begin{table}[htbp]
+\centering
+\caption{Ringkasan Penelitian Terdahulu dan Peluang Pengembangan}
+\label{tab:ringkasan_literatur}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Penelitian & Kontribusi & Keterbatasan dan peluang \\
+\midrule
+\citet{barata2023nighttime} & Pemantauan batuk malam hari berbasis ponsel, 9 pasien pneumonia & Hanya menghitung batuk, tidak mengklasifikasikan TB \\
+\citet{jember2023robust} & Deteksi batuk dua tahap dan klasifikasi TB dengan MFCC & Satu sumber data; generalisasi belum diuji \\
+\citet{sharma2024tbscreen} & Dataset TBscreen dan ResNet18 pada \textit{scalogram}, sensitivitas 0,70 & Satu negara; sensitivitas rendah untuk triase \\
+\citet{prasetyo2025comparison} & Batuk terarah dan jangka panjang pada CODA TB dengan LSTM & Satu arsitektur; pembagian acak berisiko kebocoran \\
+\citet{zimmer2022making} & Kerangka peran suara batuk dalam alur penanganan TB & Konseptual; tanpa model dan data baru \\
+\citet{sahoo2026diagnostic} & Meta-analisis 7 studi, sensitivitas gabungan 91\% & Risiko bias tinggi; validasi eksternal minim \\
+\citet{chowdary2026ai} & Tinjauan hambatan translasi klinis & Tidak menguji ulang model \\
+\citet{kafentzis2026tuberculosis} & Protokol bebas kebocoran, variabel klinis, ketidakpastian & Satu \textit{benchmark}; tanpa uji lintas negara \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dasar Teori}
+\label{sec:dasar_teori}
+
+\subsection{Tuberkulosis dan Triase}
+
+Diagnosis TB bertumpu pada pemeriksaan dahak, yaitu mikroskopis (BTA), kultur, dan tes amplifikasi asam nukleat seperti GeneXpert \citep{chowdary2026ai}. Tes ini tidak tersedia merata di fasilitas kesehatan tingkat pertama, sehingga diperlukan triase, yaitu pemilahan siapa yang perlu didahulukan menjalani tes konfirmasi. WHO menetapkan profil produk target (\textit{target product profile}, TPP) untuk tes triase TB: tidak memakai dahak, cepat, murah, mudah digunakan, dengan sensitivitas di atas 90\% dan spesifisitas di atas 70\% \citep{sharma2024tbscreen, zimmer2022making}. Tes triase tidak menggantikan tes konfirmasi.
+
+\subsection{Suara Batuk dan Deteksi Segmen Batuk}
+
+Rekaman batuk dapat diambil dengan ponsel pintar tanpa bahan habis pakai dan tanpa tindakan invasif \citep{chowdary2026ai}. Satu rekaman panjang berisi beberapa batuk yang bercampur dengan hening dan suara lain, sehingga segmen batuk perlu dideteksi lebih dulu sebelum diklasifikasikan \citep{jember2023robust}. Deteksi berbasis energi membandingkan energi tiap \textit{frame} dengan lantai derau, lalu menggabungkan bagian aktif yang berdekatan menjadi segmen. Cara ini ringan dan tidak memerlukan data berlabel, tetapi dapat menangkap suara non-batuk seperti bicara atau benturan, sehingga hasilnya perlu diperiksa dengan contoh.
+
+\subsection{Ekstraksi Fitur Akustik}
+
+\textit{Mel-frequency cepstral coefficient} (MFCC) meringkas bentuk spektrum suara dengan memperhatikan persepsi pendengaran manusia \citep{davis1980comparison}. Sinyal dibagi menjadi \textit{frame} pendek, dihitung spektrumnya dengan transformasi Fourier, lalu dilewatkan pada bank filter berskala Mel. Skala Mel memetakan frekuensi $f$ (Hz) ke persepsi nada \citep{stevens1937scale}:
+\begin{equation}
+m = 2595 \log_{10}\left(1 + \frac{f}{700}\right).
+\end{equation}
+Energi tiap filter dilogaritmakan. Pada MFCC, hasilnya ditransformasikan dengan \textit{discrete cosine transform} sehingga diperoleh koefisien yang ringkas. \textit{Log Mel-spectrogram} berhenti sebelum transformasi itu dan mempertahankan matriks energi menurut waktu dan frekuensi, sehingga dapat diperlakukan seperti citra. MFCC lebih ringkas dan cocok untuk data kecil, sedangkan \textit{Mel-spectrogram} menyimpan lebih banyak detail untuk model konvolusi.
+
+\subsection{Model Klasifikasi}
+
+\textbf{CNN.} \textit{Convolutional Neural Network} memakai filter konvolusi yang digeser pada masukan dua dimensi untuk menangkap pola lokal pada \textit{spectrogram}. \textbf{ResNet.} \textit{Residual Network} menambahkan sambungan pintas yang menjumlahkan masukan blok dengan keluarannya, sehingga jaringan yang lebih dalam tetap mudah dilatih \citep{he2016deep}. \textbf{LSTM dan BiLSTM.} \textit{Long short-term memory} memakai gerbang untuk menyimpan dan melupakan informasi sepanjang urutan \citep{hochreiter1997long}. \textit{Bidirectional} LSTM membaca urutan dari dua arah \citep{schuster1997bidirectional}. \textbf{HGB.} \textit{Gradient boosting} menyusun banyak pohon keputusan secara bertahap, tiap pohon memperbaiki galat pohon sebelumnya \citep{friedman2001greedy}. Versi berbasis histogram mengelompokkan nilai fitur ke dalam sejumlah \textit{bin} agar pelatihan cepat, dan diadopsi oleh pustaka \textit{scikit-learn} \citep{ke2017lightgbm, pedregosa2011scikit}. Pada data tabular yang kecil, model ini sering menjadi pembanding yang kuat bagi jaringan saraf.
+
+\subsection{Evaluasi: Kebocoran Data dan Metrik}
+
+Satu pasien menghasilkan banyak klip batuk. Jika klip dibagi acak ke data latih dan uji, klip dari pasien yang sama berada di kedua sisi. Model dapat mengenali pemilik suara atau mikrofonnya, sehingga kinerja tampak lebih tinggi dari kemampuan sebenarnya \citep{kafentzis2026tuberculosis}. Pembagian per kelompok (\textit{GroupKFold}) memastikan seluruh klip satu pasien berada di satu lipatan \citep{pedregosa2011scikit}. Skor pasien dihitung sebagai rata-rata probabilitas klipnya, lalu metrik dihitung per pasien.
+
+Metrik yang dipakai adalah sensitivitas $= TP/(TP+FN)$, spesifisitas $= TN/(TN+FP)$, nilai prediksi negatif (NPV) $= TN/(TN+FN)$, serta AUC pada kurva ROC \citep{fawcett2006introduction}. Interval kepercayaan 95\% diperoleh dengan \textit{bootstrap} atas pasien: pasien diambil ulang dengan pengembalian berulang kali, dan AUC dihitung pada tiap ulangan.
+
+\subsection{Kalibrasi Probabilitas}
+
+Skor model belum tentu dapat dibaca sebagai peluang. Kalibrasi menyelaraskan skor dengan frekuensi kejadian sebenarnya. \textit{Platt scaling} menyesuaikan regresi logistik pada logit skor, $p' = \sigma(a\,\mathrm{logit}(p) + b)$ \citep{platt1999probabilistic}. \textit{Expected calibration error} (ECE) membagi skor ke dalam $M$ \textit{bin} lalu menghitung selisih rata-rata antara frekuensi kejadian dan rata-rata skor, dengan bobot jumlah data tiap \textit{bin} \citep{guo2017calibration}:
+\begin{equation}
+\mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,\left|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\right|.
+\end{equation}
+\textit{Brier score} adalah rata-rata kuadrat selisih probabilitas dan label \citep{brier1950verification}. Jika prevalensi TB pada data baru berbeda dari data latih, probabilitas dapat disesuaikan dengan rasio peluang prior ($\pi_s$ pada data latih, $\pi_t$ pada data tujuan) \citep{saerens2002adjusting}:
+\begin{equation}
+\mathrm{logit}(p') = \mathrm{logit}(p) + \ln\frac{\pi_t}{1-\pi_t} - \ln\frac{\pi_s}{1-\pi_s}.
+\end{equation}
+
+\subsection{Kuantifikasi Ketidakpastian dan Triase Tiga Zona}
+
+Ketidakpastian menyatakan seberapa ragu model terhadap satu pasien. Salah satu sumbernya adalah sebaran skor antarklip: semakin besar sebaran dan semakin sedikit klip, semakin ragu. \textit{Split conformal prediction} menghitung ambang dari data kalibrasi dengan skor ketidaksesuaian $s_i = 1 - p_i(y_i)$ dan kuantil $\lceil (n+1)(1-\alpha) \rceil / n$, sehingga himpunan prediksi mencakup label benar dengan peluang minimal $1-\alpha$ \citep{vovk2005algorithmic, angelopoulos2023conformal}. Ketika himpunan prediksi memuat kedua label, pasien ditempatkan di zona ragu. Dengan cara ini keluaran biner diganti keluaran tiga zona: Hijau (risiko rendah, pantau mandiri), Kuning (ragu, rekaman diulang atau konsultasi), dan Merah (risiko tinggi, diprioritaskan tes konfirmasi) \citep{kafentzis2026tuberculosis}.
+
+\subsection{Noisy Label}
+
+Label TB berasal dari tes dahak pada tingkat pasien, sehingga tidak semua klip batuk pasien TB terdengar khas TB. Label seperti ini disebut \textit{noisy label}. \textit{Confident learning} memperkirakan klip atau pasien yang labelnya kemungkinan salah dengan membandingkan probabilitas hasil prediksi di luar lipatan terhadap ambang tiap kelas, lalu mengusulkan data yang perlu dibuang \citep{northcutt2021confident}. Pembersihan hanya dilakukan pada data latih, sedangkan data uji dibiarkan apa adanya agar sesuai kondisi di lapangan.
+
+\subsection{Ketahanan terhadap Derau}
+
+Rekaman di lapangan bercampur dengan suara lingkungan. Ketahanan model diuji dengan mencampur batuk dengan derau latar, misalnya dari dataset ESC-50 \citep{piczak2015esc}, pada beberapa nilai \textit{signal-to-noise ratio}:
+\begin{equation}
+\mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}\frac{P_{\mathrm{sinyal}}}{P_{\mathrm{derau}}}.
+\end{equation}
+Semakin kecil SNR, semakin bising rekaman.
+
+\section{Analisis Perbandingan Metode}
+\label{sec:analisis_metode}
+
+Pemilihan metode dikaitkan dengan masalah dan batasan di Bab~\ref{chap:pendahuluan}: data hanya 123 pasien pada TBscreen, model \textit{neural} maksimal 100.000 parameter dan dilatih dari awal, serta kebutuhan keluaran triase yang aman. Tabel~\ref{tab:perbandingan_metode} merangkum pilihan dan alasannya.
+
+\begin{table}[htbp]
+\centering
+\caption{Perbandingan dan Alasan Pemilihan Metode}
+\label{tab:perbandingan_metode}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+Aspek & Pilihan & Alasan \\
+\midrule
+Deteksi batuk & Deteksi berbasis energi, lalu dipotong per 1 detik & Ringan, tanpa data berlabel dan tanpa model prapelatihan; pendekatan dua tahap mengikuti \citet{jember2023robust}. Kelemahannya perlu diperiksa dengan contoh \\
+Fitur & MFCC dan \textit{Mel-spectrogram} dibandingkan langsung & MFCC unggul pada \citet{jember2023robust}; \citet{prasetyo2025comparison} memakai \textit{Mel-spectrogram} dan menyarankan fitur lain diuji. Protokol seragam membuat keduanya sebanding \\
+Model & CNN, ResNet, BiLSTM kecil, HGB sebagai pembanding & ResNet dipakai pada \citet{sharma2024tbscreen}, LSTM pada \citet{prasetyo2025comparison}. Batas 100.000 parameter sesuai data kecil; HGB menjadi pembanding yang kuat pada data kecil \\
+Pembagian data & \textit{GroupKFold} per ID pasien & Menghindari kebocoran pasien \citep{kafentzis2026tuberculosis} dan menjawab kritik validasi internal \citep{sahoo2026diagnostic} \\
+Uji eksternal & Latih di TBscreen, uji di CIDRZ tanpa pelatihan ulang & Menjawab keterbatasan data satu negara dan variasi perangkat \citep{chowdary2026ai, sharma2024tbscreen} \\
+Label latih & \textit{Confident learning} pada data latih saja & Label TB berasal dari tes dahak \citep{prasetyo2025comparison}; data uji tetap utuh agar jujur \\
+Keluaran & Skor terkalibrasi dan tiga zona & Alat triase membutuhkan peluang yang dapat dibaca dan zona ragu \citep{kafentzis2026tuberculosis, zimmer2022making} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Analisis ini bersifat kualitatif. Perbandingan kuantitatif antarmetode disajikan di Bab~IV.

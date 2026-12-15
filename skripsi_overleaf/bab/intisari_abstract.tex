@@ -1,0 +1,40 @@
+% =========================================================================
+% INTISARI
+% =========================================================================
+\chapter*{INTISARI}
+\addcontentsline{toc}{chapter}{INTISARI}
+
+\begin{singlespace}
+\setlength{\parindent}{1cm}
+\noindent
+Tuberkulosis (TB) masih menjadi penyakit menular dengan beban terbesar di dunia, dan sekitar 2,2 juta orang yang sakit pada tahun 2025 tidak terdiagnosis atau tidak tercatat. Tes konfirmasi seperti GeneXpert terbatas di fasilitas kesehatan tingkat pertama, sehingga diperlukan triase awal yang murah dan tidak memakai dahak. Klasifikasi suara batuk dengan pembelajaran mesin sering dilaporkan akurat, tetapi evaluasinya kerap tidak memisahkan pasien pada data latih dan data uji, jarang diuji pada data negara lain, dan keluarannya jarang dikalibrasi.
+
+Tugas akhir ini bertujuan merancang dan mengevaluasi prototipe triase awal TB dari rekaman suara batuk dan gejala klinis singkat. Dataset TBscreen Kenya (123 pasien) dipakai untuk pengembangan dan dataset CIDRZ Zambia (364 pasien) untuk validasi eksternal. Seluruh evaluasi memakai pembagian data per ID pasien. Fitur MFCC dan \textit{Mel-spectrogram} dibandingkan pada model CNN, ResNet, dan BiLSTM berukuran kecil (maksimal 100.000 parameter) dengan \textit{histogram-based gradient boosting} (HGB) sebagai pembanding. Pembersihan \textit{noisy label}, kalibrasi probabilitas, dan kuantifikasi ketidakpastian dipakai untuk membagi hasil ke zona Hijau, Kuning, dan Merah.
+
+Pembagian acak per klip menggelembungkan AUC tingkat pasien sekitar 0,22 (TBscreen turun dari 0,974 menjadi 0,750 setelah dibagi per pasien). Model neural terbaik, MFCC dengan CNN, mencapai AUC 0,683, di bawah HGB (0,750). Pada pengujian TBscreen ke Zambia tanpa pelatihan ulang, audio saja menghasilkan AUC 0,570, dan penambahan gejala klinis menaikkannya menjadi 0,662. Penyesuaian \textit{prior-odds} menurunkan ECE dari 0,417 menjadi 0,055, sedangkan pembersihan label hanya menambah AUC 0,006. Aturan zona berbasis TPP pada TBscreen memberi sensitivitas rujukan 0,920. Spesifisitas masih di bawah target WHO sebesar 70\%, dan label TBscreen sangat terkait kohort pengambilan data. Karena itu, prototipe ini hanya alat bantu triase dan belum divalidasi secara prospektif.
+
+\vspace{0.5em}
+\noindent\textbf{Kata kunci :} tuberkulosis, suara batuk, triase, kalibrasi, ketidakpastian
+\end{singlespace}
+\clearpage
+
+% =========================================================================
+% ABSTRACT
+% =========================================================================
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+\begin{singlespace}
+\setlength{\parindent}{1cm}
+\itshape
+\noindent
+Tuberculosis (TB) remains one of the deadliest infectious diseases, and about 2.2 million people who fell ill in 2025 were not diagnosed or officially notified. Confirmatory tests are scarce in primary care, so a cheap, sputum-free triage step is needed. Cough-sound classifiers are often reported as accurate, but they are rarely evaluated with patient-level splits, tested on data from another country, or calibrated.
+
+This study designs and evaluates a prototype for early TB triage from cough recordings and a short symptom questionnaire. TBscreen (Kenya, 123 patients) was used for development and CIDRZ (Zambia, 364 patients) for external validation. All evaluation used patient-level splits. MFCC and Mel-spectrogram features were compared across small CNN, ResNet, and BiLSTM models (at most 100,000 parameters), with histogram-based gradient boosting (HGB) as a baseline. Noisy-label cleaning, probability calibration, and uncertainty estimation produced a three-zone output (Green, Yellow, Red).
+
+Random clip-level splitting inflated patient-level AUC by about 0.22 (TBscreen: 0.974 versus 0.750 with patient-level splits). The best neural model, MFCC with CNN, reached an AUC of 0.683, below HGB at 0.750. Trained on TBscreen and tested on Zambia without retraining, audio alone gave an AUC of 0.570; adding clinical symptoms raised it to 0.662, and a prior-odds adjustment reduced the expected calibration error from 0.417 to 0.055. Label cleaning added only 0.006 AUC. On TBscreen, the zone rule based on the WHO target product profile reached a referral sensitivity of 0.920. Specificity remains below the WHO target of 70\%, and TBscreen labels are strongly tied to the recording cohort, so the prototype is a triage aid only and has not been validated prospectively.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords :} tuberculosis, cough sound, triage, calibration, uncertainty
+\end{singlespace}
+\clearpage

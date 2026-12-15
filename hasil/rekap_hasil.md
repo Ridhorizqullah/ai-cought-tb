@@ -52,14 +52,14 @@ Sumber: `hasil/csv/progres4_kombinasi_model.csv`, `progres3_lintas_negara.csv` |
 | Peringkat | Fitur + Model | Parameter | AUC Pasien [CI 95%] | Sens | Spes | Catatan |
 |---:|---|---:|---|---:|---:|---|
 | Pembanding | **Log-Mel Stat + HGB** | Tabular | **`0,750`** `[0,655–0,841]` | `0,805` | `0,472` | **Paling stabil secara keseluruhan** |
-| 1 | **`MFCC + CNN`** | `46.769` | **`0,683`** `[0,573–0,781]` | `0,736` | `0,528` | **Model neural terbaik** |
-| 2 | **`MFCC + BiLSTM`** | **`34.753`** | `0,677` `[0,572–0,774]` | `0,782` | `0,500` | **Paling efisien (parameter terkecil)** |
-| 3 | `Mel + CNN` | `46.769` | `0,673` `[0,566–0,784]` | `0,701` | `0,611` | |
-| 4 | `Mel + ResNet` | `55.809` | `0,637` `[0,534–0,741]` | `0,494` | `0,639` | |
-| 5 | `Mel + BiLSTM` | `43.969` | `0,608` `[0,496–0,719]` | `0,667` | `0,500` | |
-| 6 | `MFCC + ResNet` | `55.809` | `0,605` `[0,493–0,712]` | `0,575` | `0,556` | |
+| 1 | **`MFCC + CNN`** | `46.769` | **`0,676`** `[0,555–0,789]` | `0,609` | `0,639` | **Model neural terbaik** |
+| 2 | `Mel + ResNet` | `55.809` | `0,674` `[0,565–0,784]` | `0,621` | `0,611` | |
+| 3 | `Mel + BiLSTM` | `43.969` | `0,656` `[0,559–0,757]` | `0,724` | `0,417` | |
+| 4 | `Mel + CNN` | `46.769` | `0,642` `[0,537–0,748]` | `0,552` | `0,750` | |
+| 5 | `MFCC + ResNet` | `55.809` | `0,640` `[0,530–0,734]` | `0,517` | `0,583` | |
+| 6 | `MFCC + BiLSTM` | **`34.753`** | `0,637` `[0,533–0,739]` | `0,632` | `0,472` | **Paling efisien (parameter terkecil)** |
 
-**Kesimpulan RQ2:** Representasi **MFCC** mengungguli *Mel-Spectrogram* pada CNN dan BiLSTM. Pada sampel $N=123$ pasien dan batas model ringan ($\le 100$ ribu parameter), *HistGradientBoosting* (`HGB`) lebih stabil dibandingkan *deep learning* yang dilatih dari nol.
+**Kesimpulan RQ2:** Tidak ada representasi yang unggul konsisten: **MFCC** lebih baik pada CNN, sedangkan *Mel-Spectrogram* lebih baik pada ResNet dan BiLSTM, dan selisih antarkombinasi neural (`0,637`–`0,676`) berada di dalam rentang CI satu sama lain. Pada sampel $N=123$ pasien dan batas model ringan ($\le 100$ ribu parameter), *HistGradientBoosting* (`HGB`, `0,750`) lebih stabil dibandingkan *deep learning* yang dilatih dari nol.
 
 ---
 
@@ -93,15 +93,15 @@ Sumber: `hasil/csv/progres5_noisy_label.csv` | Grafik: `noise_label_cleaning.png
 | Model | Tanpa Pembersihan | Dengan `cl_buang` | Selisih $\Delta\text{AUC}$ |
 |---|---:|---:|---:|
 | `HGB` | `0,750` `[0,655–0,841]` | `0,756` `[0,664–0,848]` | `+0,006` |
-| `MFCC + BiLSTM` | `0,677` `[0,572–0,774]` | `0,683` `[0,584–0,785]` | `+0,006` |
+| `MFCC + CNN` | `0,676` `[0,555–0,789]` | `0,635` `[0,520–0,747]` | `-0,041` |
 
 ### B. Ketahanan Terhadap Derau ESC-50 (`MFCC + CNN` di TBscreen)
 Sumber: `hasil/csv/progres9_derau_nn.csv`
 
 | Kondisi | Bersih | 20 dB | 10 dB | 5 dB | 0 dB |
 |---|---:|---:|---:|---:|---:|
-| **AUC Pasien** | `0,683` | `0,640` (`-0,043`) | `0,618` (`-0,065`) | `0,606` (`-0,077`) | `0,586` (`-0,097`) |
-| **Sensitivitas** | `0,736` | `0,770` | `0,805` | `0,793` | `0,770` |
+| **AUC Pasien** | `0,676` | `0,631` (`-0,045`) | `0,616` (`-0,060`) | `0,608` (`-0,067`) | `0,601` (`-0,075`) |
+| **Sensitivitas** | `0,609` | `0,655` | `0,678` | `0,667` | `0,655` |
 
 ### C. Kalibrasi *Nested Platt Scaling* & *Prior-Odds Adjustment*
 Sumber: `hasil/csv/progres8_kalibrasi.csv`, `progres11_transfer_kalibrasi.csv` | Grafik: `reliability_before_after.png`, `ece_comparison.png`
@@ -116,7 +116,7 @@ Sumber: `hasil/csv/progres8_zona.csv`, `progres11_transfer_kalibrasi.csv` | Graf
 
 | Skenario (Fusi + Platt) | Sens Rujukan | Sens Merah | NPV Hijau | Hijau / Kuning / Merah |
 |---|---:|---:|---:|---|
-| **TBscreen — Aturan TPP** | **`0,920`** | `0,678` | `0,650` | `16,3% / 25,2% / 58,5%` |
+| **TBscreen — Aturan TPP** | **`0,897`** | `0,678` | `0,591` | `17,9% / 23,6% / 58,5%` |
 | **TBscreen — *Split Conformal* ($\alpha=0{,}10$)** | **`0,989`** | `0,678` | `0,667` | `2,4% / 39,0% / 58,5%` |
 | **Transfer Zambia (dengan *Prior-Odds*)** | `0,783` | — | **`0,898`** | `34,9% / 50,0% / 15,1%` |
 
@@ -127,5 +127,5 @@ Sumber: `hasil/csv/progres8_zona.csv`, `progres11_transfer_kalibrasi.csv` | Graf
 ## 5. Ringkasan Keterbatasan untuk Bab 4 & Bab 5
 1. **Pembaur kohort TBscreen:** Kohort A didominasi TB dan Kohort C seluruhnya non-TB; pada 123 pasien ber-`.wav` (prevalensi `70,7%`), menebak dari kohort saja sudah memberi AUC `0,917`, lebih tinggi dari model audio (`0,750`). Karena itu klaim "model mendengar TB" bersandar pada Zambia (model `0,746` vs klinik saja `0,612`).
 2. **Spesifisitas biner (~42%):** Belum memenuhi target WHO TPP 70%, sehingga sebagian kasus ditampung di Zona Kuning untuk perekaman ulang/konsultasi.
-3. **Kenaikan *Confident Learning* (`+0,006`):** Bersifat marjinal dan belum signifikan secara statistik pada $N=123$.
-4. **Penurunan sensitivitas rujukan saat transfer *Prior-Odds* ke Zambia (`0,883 → 0,783`):** Terjadi akibat *domain shift* lintas negara, sehingga kalibrasi ambang lokal tetap dibutuhkan sebelum penerapan lapangan.
+3. ***Confident Learning* tidak konsisten:** naik marjinal pada `HGB` (`+0,006`) tetapi menurunkan `MFCC + CNN` (`-0,041`); keduanya belum signifikan secara statistik pada $N=123$.
+4. **Penurunan sensitivitas rujukan saat transfer *Prior-Odds* ke Zambia (`0,931 → 0,783`):** Terjadi akibat *domain shift* lintas negara, sehingga kalibrasi ambang lokal tetap dibutuhkan sebelum penerapan lapangan.

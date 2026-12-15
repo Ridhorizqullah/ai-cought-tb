@@ -65,32 +65,21 @@ Model klasifikasi suara batuk TB sering dilaporkan berkinerja tinggi, tetapi bel
 \section{Tujuan Tugas Akhir}
 \label{sec:tujuan_tugas_akhir}
 
-Tugas akhir ini bertujuan merancang dan mengevaluasi prototipe aplikasi Android untuk triase awal TB dari suara batuk dan gejala klinis singkat, dengan spesifikasi rancangan pada Tabel~\ref{tab:spesifikasi_prototipe}.
-
-\begin{table}[htbp]
-\centering
-\caption{Spesifikasi Rancangan Prototipe Sistem Triase Awal TB}
-\label{tab:spesifikasi_prototipe}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm} >{\raggedright\arraybackslash}X}
-\toprule
-Aspek & Keterangan \\
-\midrule
-Masukan & Rekaman batuk berformat WAV dan jawaban sembilan pertanyaan gejala (lama batuk, batuk berdahak, batuk darah, nyeri dada, sesak napas, demam, keringat malam, penurunan berat badan, riwayat TB). \\
-Proses & Praproses audio, deteksi segmen batuk otomatis, ekstraksi fitur akustik (MFCC dan \textit{Mel-spectrogram}), klasifikasi dengan model pembelajaran mesin serta fusi gejala klinis, pembersihan \textit{noisy label} pada data latih (tahap pelatihan), kalibrasi probabilitas, kuantifikasi ketidakpastian, serta penentuan zona triase. \\
-Keluaran & Skor risiko TB (0--100\%), informasi ketidakpastian, zona Hijau (risiko rendah; tetap periksa bila gejala berlanjut), Kuning (hasil ragu atau rekaman bising; ulangi rekaman atau konsultasi), dan Merah (risiko tinggi; prioritas tes BTA atau GeneXpert), beserta saran tindak lanjut. \\
-Antarmuka & Aplikasi Android dengan empat fungsi: perekaman batuk, pengisian gejala singkat, tampilan skor risiko beserta ketidakpastian dan zona, serta penafian bahwa keluarannya bukan diagnosis. \\
-Model & Model \textit{neural} (CNN, ResNet, BiLSTM) dengan paling banyak 100.000 parameter dan pembanding HGB. Target rancangan: model diekspor ke format ONNX untuk dijalankan pada aplikasi Android; tercapai atau tidaknya target ini dilaporkan pada Bab IV. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Tujuan tugas akhir ini adalah sebagai berikut.
+Berdasarkan rumusan masalah pada Subbab~\ref{sec:rumusan_masalah} dan batasan masalah pada Subbab~\ref{sec:batasan_masalah}, tujuan tugas akhir ini adalah sebagai berikut.
 \begin{enumerate}
     \item Mengukur selisih kinerja klasifikasi TB tingkat pasien, dinyatakan dengan AUC, antara pembagian data acak per klip dan pembagian per pasien (\textit{GroupKFold}).
-    \item Membandingkan kinerja kombinasi fitur MFCC dan \textit{Mel-spectrogram} dengan model CNN, ResNet, BiLSTM, dan HGB pada evaluasi per pasien, dengan dan tanpa fusi gejala klinis.
+    \item Membandingkan kinerja kombinasi fitur MFCC dan \textit{Mel-spectrogram} dengan model CNN, ResNet, dan BiLSTM berukuran paling banyak 100.000 parameter serta pembanding HGB pada evaluasi per pasien, dengan dan tanpa fusi gejala klinis.
     \item Mengukur kinerja model TBscreen Kenya pada CIDRZ Zambia tanpa pelatihan ulang, dengan dan tanpa gejala klinis, serta membandingkannya dengan pembanding tanpa audio untuk menilai pengaruh perbedaan sumber data.
-    \item Mengevaluasi pengaruh pembersihan \textit{noisy label}, kalibrasi probabilitas, dan kuantifikasi ketidakpastian terhadap keluaran triase tiga zona, yang diukur antara lain dengan galat kalibrasi dan sensitivitas rujukan, serta mengukur ketahanan model terhadap derau.
-    \item Mengimplementasikan dan menguji aplikasi Android, yaitu kesesuaian skor risiko, ketidakpastian, dan zona dengan keluaran model di komputer, serta berjalannya fungsi utama aplikasi pada perangkat uji.
+    \item Mengevaluasi pengaruh pembersihan \textit{noisy label} pada data latih, kalibrasi probabilitas, dan kuantifikasi ketidakpastian terhadap keluaran triase tiga zona, yang diukur antara lain dengan galat kalibrasi dan sensitivitas rujukan, serta mengukur ketahanan model terhadap derau.
+    \item Merancang, mengimplementasikan, dan menguji prototipe aplikasi Android untuk triase awal TB dengan spesifikasi sebagai berikut.
+    \begin{enumerate}
+        \item Masukan berupa rekaman batuk berformat WAV dan jawaban sembilan pertanyaan gejala klinis, yaitu lama batuk, batuk berdahak, batuk darah, nyeri dada, sesak napas, demam, keringat malam, penurunan berat badan, dan riwayat TB.
+        \item Proses meliputi praproses audio, deteksi segmen batuk otomatis, ekstraksi fitur akustik (MFCC dan \textit{Mel-spectrogram}), klasifikasi dengan model pembelajaran mesin serta fusi gejala klinis, kalibrasi probabilitas, kuantifikasi ketidakpastian, dan penentuan zona triase.
+        \item Keluaran berupa skor risiko TB (0--100\%), informasi ketidakpastian, dan zona triase beserta saran tindak lanjut: Hijau (risiko rendah; tetap periksa bila gejala berlanjut), Kuning (hasil ragu atau rekaman bising; ulangi rekaman atau konsultasi), dan Merah (risiko tinggi; prioritas tes BTA atau GeneXpert).
+        \item Antarmuka memiliki empat fungsi, yaitu perekaman batuk, pengisian gejala singkat, tampilan skor risiko beserta ketidakpastian dan zona, serta penafian bahwa keluarannya bukan diagnosis.
+        \item Model dirancang untuk diekspor ke format ONNX agar dapat dijalankan langsung pada perangkat Android; tercapai atau tidaknya target ini dilaporkan pada Bab IV.
+    \end{enumerate}
+    Pengujian aplikasi mencakup kesesuaian skor risiko, ketidakpastian, dan zona dengan keluaran model di komputer, serta berjalannya fungsi utama aplikasi pada perangkat uji.
 \end{enumerate}
 
 \section{Manfaat Tugas Akhir}

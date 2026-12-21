@@ -4,7 +4,7 @@ import { Audio } from "expo-av";
 import { StatusBar } from "expo-status-bar";
 import Svg, { Circle, Path } from "react-native-svg";
 
-import { kirimTriase } from "./src/api";
+import { cekAudio, kirimFusi, kirimTriase } from "./src/api";
 import { GEJALA_BINER, WARNA, ZONA_STYLE } from "./src/theme";
 
 const GEJALA_AWAL = {
@@ -41,12 +41,20 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [hasil, setHasil] = useState(null);
   const [error, setError] = useState("");
+  const [audioStatus, setAudioStatus] = useState({ state: "idle", data: null, error: "" }); // idle | loading | ready | error
   const [rekap, setRekap] = useState({ total: 0, hijau: 0, kuning: 0, merah: 0 });
   const recordingRef = useRef(null);
   const recBusyRef = useRef(false);
+  const audioPromiseRef = useRef(null);
 
   useEffect(() => {
     recordingRef.current = recording;
+  }, [recording]);
+
+  useEffect(() => {
+    if (!recording) return;
+    const id = setInterval(() => setDetik((d) => d + 1), 1000);
+    return () => clearInterval(id);
   }, [recording]);
 
   useEffect(() => {
@@ -55,30 +63,33 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!recording) return;
-    const id = setInterval(() => setDetik((d) => d + 1), 1000);
-    return () => clearInterval(id);
-  }, [recording]);
-
-  async function hentikanRekamanAktif() {
-    const aktif = recordingRef.current;
-    if (!aktif) return;
-    recordingRef.current = null;
-    setRecording(null);
-    try {
-      await aktif.stopAndUnloadAsync();
-      setAudioUri(aktif.getURI());
-    } catch {
-      // Abaikan jika rekaman sudah berhenti saat unmount/pindah layar
-    }
-  }
-
   async function pindahLayar(tujuan) {
-    if (tujuan !== "record" && recordingRef.current) {
-      await hentikanRekamanAktif();
+    if (recordingRef.current) {
+      const aktif = recordingRef.current;
+      recordingRef.current = null;
+      setRecording(null);
+      await aktif.stopAndUnloadAsync().catch(() => {});
+      setAudioUri(aktif.getURI());
     }
     setLayar(tujuan);
+  }
+
+  function mulaiLanjutGejala() {
+    if (!audioUri || recording) return;
+    setError("");
+    setHasil(null);
+    setAudioStatus({ state: "loading", data: null, error: "" });
+    const p = cekAudio(audioUri)
+      .then((data) => {
+        setAudioStatus({ state: "ready", data, error: "" });
+        return data;
+      })
+      .catch((e) => {
+        setAudioStatus({ state: "error", data: null, error: e?.message || "Audio gagal diperiksa." });
+        return null;
+      });
+    audioPromiseRef.current = p;
+    setLayar("triage");
   }
 
   async function toggleRekam() {
@@ -86,9 +97,11 @@ export default function App() {
     recBusyRef.current = true;
     setError("");
     try {
-      if (recording) {
-        await recording.stopAndUnloadAsync();
-        setAudioUri(recording.getURI());
+      if (recordingRef.current) {
+        const aktif = recordingRef.current;
+        recordingRef.current = null;
+        await aktif.stopAndUnloadAsync();
+        setAudioUri(aktif.getURI());
         setRecording(null);
         return;
       }
@@ -99,13 +112,15 @@ export default function App() {
       }
       await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
       const { recording: rec } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
+      recordingRef.current = rec;
       setAudioUri(null);
       setHasil(null);
+      setAudioStatus({ state: "idle", data: null, error: "" });
       setDetik(0);
       setRecording(rec);
     } catch (e) {
       setRecording(null);
-      setError(e?.message || "Gagal mengakses mikrofon.");
+      setError(e?.message || "Gagal merekam audio.");
     } finally {
       recBusyRef.current = false;
     }
@@ -115,13 +130,16 @@ export default function App() {
     setLoading(true);
     setError("");
     try {
-      const data = await kirimTriase(audioUri, gejala);
+      let audioData = audioStatus.data;
+      if (!audioData && audioStatus.state === "loading" && audioPromiseRef.current) {
+        audioData = await audioPromiseRef.current;
+      }
+      const data = audioData ? await kirimFusi(audioData, gejala) : await kirimTriase(audioUri, gejala);
       setHasil(data);
-      const zona = data?.zona;
       setRekap((r) => ({
         ...r,
         total: r.total + 1,
-        ...(zona && Object.prototype.hasOwnProperty.call(r, zona) ? { [zona]: r[zona] + 1 } : {}),
+        ...(Object.prototype.hasOwnProperty.call(r, data?.zona) ? { [data.zona]: r[data.zona] + 1 } : {}),
       }));
     } catch (e) {
       setError(e.message || "Terjadi kesalahan jaringan.");
@@ -140,7 +158,7 @@ export default function App() {
           <Text style={s.heroSub}>
             Rekam suara batuk dan isi 9 gejala klinis untuk triase risiko awal berbasis AI. Bukan pengganti diagnosis medis.
           </Text>
-          <Pressable style={s.pillBtn} onPress={() => setLayar("record")}>
+          <Pressable style={s.pillBtn} onPress={() => pindahLayar("record")}>
             <Text style={s.pillText}>Mulai Skrining</Text>
           </Pressable>
         </View>
@@ -162,7 +180,7 @@ export default function App() {
               <Text style={s.recBtnText}>{recording ? "Hentikan Rekaman" : audioUri ? "Rekam Ulang" : "Mulai Rekam Batuk"}</Text>
             </Pressable>
             {audioUri && !recording && (
-              <Pressable style={s.nextBtn} onPress={() => setLayar("triage")}>
+              <Pressable style={s.nextBtn} onPress={mulaiLanjutGejala}>
                 <Text style={s.nextBtnText}>Lanjut Isi Gejala →</Text>
               </Pressable>
             )}
@@ -198,12 +216,33 @@ export default function App() {
     <SafeAreaView style={[s.screen, { backgroundColor: WARNA.ice }]}>
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={s.pad}>
-        <Pressable onPress={() => setLayar("record")}><Text style={s.back}>← Kembali ke Rekam</Text></Pressable>
+        <Pressable onPress={() => pindahLayar("record")}><Text style={s.back}>← Kembali ke Rekam</Text></Pressable>
         <View style={s.stepRow}>
           <Text style={s.stepPill}>1. Rekam {audioUri ? "✓" : ""}</Text>
           <Text style={[s.stepPill, s.stepActive]}>2. Gejala</Text>
           <Text style={[s.stepPill, hasil && s.stepActive]}>3. Hasil</Text>
         </View>
+
+        {audioStatus.state === "loading" && (
+          <View style={[s.statusBox, { backgroundColor: "#E0F2FE" }]}>
+            <Text style={[s.statusTxt, { color: "#0369A1" }]}>Menganalisis suara batuk di latar belakang...</Text>
+          </View>
+        )}
+        {audioStatus.state === "ready" && (
+          <View style={[s.statusBox, { backgroundColor: "#DCFCE7" }]}>
+            <Text style={[s.statusTxt, { color: "#15803D" }]}>
+              ✓ {audioStatus.data.n_klip} segmen batuk terdeteksi — siap digabung dengan gejala
+            </Text>
+          </View>
+        )}
+        {audioStatus.state === "error" && (
+          <View style={[s.statusBox, { backgroundColor: "#FEE2E2" }]}>
+            <Text style={[s.statusTxt, { color: "#B91C1C" }]}>{audioStatus.error}</Text>
+            <Pressable onPress={() => pindahLayar("record")} style={{ marginTop: 6 }}>
+              <Text style={{ color: "#B91C1C", fontWeight: "800", textDecorationLine: "underline" }}>Kembali Rekam Ulang →</Text>
+            </Pressable>
+          </View>
+        )}
 
         <Text style={s.sectionDark}>Lama Batuk (minggu)</Text>
         <View style={s.durRow}>
@@ -241,7 +280,27 @@ export default function App() {
               Skor: {hasil.skor_persen ?? "-"}%  |  Ketidakpastian: ±{hasil.ketidakpastian_persen ?? "-"}%
             </Text>
             <Text style={s.scoreMono}>Segmen batuk: {hasil.segmen_batuk?.n_segmen ?? 0} ({hasil.segmen_batuk?.total_detik ?? 0} dtk)</Text>
-            <Text style={s.advice}>{hasil.saran}</Text>
+
+            {!!hasil.alasan_zona && (
+              <>
+                <Text style={s.subHeading}>Mengapa Hasil Ini Muncul</Text>
+                <Text style={s.advice}>{hasil.alasan_zona}</Text>
+              </>
+            )}
+            {!!hasil.analisis_faktor && (
+              <>
+                <Text style={s.subHeading}>Rincian Audio & Gejala</Text>
+                <Text style={s.advice}>{hasil.analisis_faktor}</Text>
+              </>
+            )}
+            {Array.isArray(hasil.penanggulangan) && hasil.penanggulangan.length > 0 && (
+              <>
+                <Text style={s.subHeading}>Langkah Penanggulangan</Text>
+                {hasil.penanggulangan.map((p, idx) => (
+                  <Text key={idx} style={s.bullet}>{idx + 1}. {p}</Text>
+                ))}
+              </>
+            )}
             <Text style={s.disclaimer}>{hasil.penafian}</Text>
           </View>
         )}
@@ -273,9 +332,11 @@ const s = StyleSheet.create({
   bottomBar: { flexDirection: "row", justifyContent: "space-around", paddingVertical: 14, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.15)" },
   navTxt: { color: WARNA.white, fontWeight: "700" },
   back: { color: WARNA.indigo, fontWeight: "700", marginBottom: 12 },
-  stepRow: { flexDirection: "row", gap: 8, marginBottom: 16 },
+  stepRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
   stepPill: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 16, backgroundColor: WARNA.white, color: WARNA.muted, fontWeight: "700", fontSize: 12 },
   stepActive: { backgroundColor: WARNA.indigo, color: WARNA.white },
+  statusBox: { borderRadius: 12, padding: 10, marginBottom: 14 },
+  statusTxt: { fontSize: 13, fontWeight: "700" },
   sectionDark: { fontSize: 15, fontWeight: "700", color: WARNA.ink, marginBottom: 8 },
   durRow: { flexDirection: "row", gap: 8, marginBottom: 14 },
   durChip: { flex: 1, paddingVertical: 10, borderRadius: 12, backgroundColor: WARNA.white, alignItems: "center" },
@@ -285,8 +346,10 @@ const s = StyleSheet.create({
   resultCard: { marginTop: 18, padding: 16, borderRadius: 18, borderWidth: 2 },
   zoneBadge: { fontSize: 16, fontWeight: "800", marginBottom: 6 },
   scoreMono: { fontSize: 13, fontWeight: "700", color: WARNA.ink, fontVariant: ["tabular-nums"], marginBottom: 4 },
-  advice: { fontSize: 14, color: WARNA.ink, marginTop: 6, lineHeight: 20 },
-  disclaimer: { fontSize: 12, color: WARNA.muted, marginTop: 10, fontStyle: "italic" },
+  subHeading: { fontSize: 13, fontWeight: "800", color: WARNA.ink, marginTop: 10, marginBottom: 2 },
+  advice: { fontSize: 13, color: WARNA.ink, lineHeight: 19 },
+  bullet: { fontSize: 13, color: WARNA.ink, lineHeight: 19, marginTop: 2 },
+  disclaimer: { fontSize: 12, color: WARNA.muted, marginTop: 12, fontStyle: "italic" },
   errLight: { color: "#FECACA", marginTop: 10, fontWeight: "600" },
   errDark: { color: "#B91C1C", marginTop: 10, fontWeight: "700" },
 });

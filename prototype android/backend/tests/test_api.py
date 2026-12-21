@@ -60,12 +60,20 @@ def test_health_dan_triage():
         assert r_ok.status_code == 200, r_ok.text
         d = r_ok.json()["data"]
         assert d["zona"] in {"hijau", "kuning", "merah"}
-        assert "penafian" in d
+        assert "penafian" in d and d["alasan_zona"] and d["analisis_faktor"] and len(d["penanggulangan"]) == 3
+
+        # Uji alur Opsi B: audio-check -> triage-fusi
+        r_chk = client.post("/api/v1/audio-check", files={"audio": ("batuk.wav", _wav_batuk_sintetis(), "audio/wav")})
+        assert r_chk.status_code == 200, r_chk.text
+        chk = r_chk.json()["data"]
+        r_fus = client.post("/api/v1/triage-fusi", json={**chk, "coughdur": 1, "fever": 0})
+        assert r_fus.status_code == 200, r_fus.text
+        assert r_fus.json()["data"]["alasan_zona"]
 
         # Verifikasi logika fusi logit: skor rendah + tanpa gejala tidak boleh terlempar ke merah
         from app.main import STATE, _skor_fusi_dan_kalibrasi
         sehat = {k: 0 for k in STATE["fusi"]["klinis"]["kolom"]}
-        p_sehat = _skor_fusi_dan_kalibrasi(0.10, sehat)
+        p_sehat, _ = _skor_fusi_dan_kalibrasi(0.10, sehat)
         assert p_sehat < STATE["aturan"].t_merah, p_sehat
 
 

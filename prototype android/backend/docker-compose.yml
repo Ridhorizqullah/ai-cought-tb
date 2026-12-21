@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_DIR: /app/models
+      PYTHONPATH: /app
+    volumes:
+      - ./app:/app/app:ro
+      - ../../praproses_audio:/app/praproses_audio:ro
+      - ../../triase:/app/triase:ro
+      - ../../konfigurasi:/app/konfigurasi:ro
+      - ../../hasil/android:/app/models:ro
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

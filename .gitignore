@@ -30,3 +30,8 @@ alat/log/
 data/_arsip_zip/
 _lama/
 *.crdownload
+
+# Environment secrets
+.env
+.env.*
+!.env.example

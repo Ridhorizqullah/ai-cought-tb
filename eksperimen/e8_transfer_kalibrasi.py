@@ -5,6 +5,8 @@ Evaluasi transfer kalibrasi & triase 3 zona: TBscreen (latih/kalibrasi) -> Zambi
 
 Tidak ada parameter model, kalibrator Platt, maupun ambang zona yang di-fit ulang di Zambia.
 Membandingkan transfer langsung vs Prior-Odds Adjustment (Saerens dkk., 2002) ke prevalensi Zambia.
+Zona SELALU ditentukan dari skor sebelum penyesuaian dengan ambang TBscreen; Prior-Odds hanya mengubah angka persen
+yang ditampilkan dan ECE/Brier (jadi zona kedua baris Zambia identik).
 Keluaran: hasil/csv/progres11_transfer_kalibrasi.csv
 """
 import os
@@ -24,21 +26,23 @@ from model.model_klinis import ModelKlinis
 from pelatihan.cv_oof import cv_oof
 from pelatihan.latih_fusi import oof_klinis
 from pelatihan.model import model
-from triase.aturan_zona import AturanZona, cari_ambang, tentukan_zona
+from triase.aturan_zona import cari_ambang, tentukan_zona
 from triase.kalibrasi import Platt, brier, ece, sesuaikan_prior
-from triase.ketidakpastian import dari_keputusan
+from triase.ketidakpastian import dari_klip
 
 warnings.filterwarnings("ignore")
 
 
 def _skor_pasien(g, y, p):
     d = pd.DataFrame({"g": g, "y": y, "p": p}).dropna()
-    return d.groupby("g").agg(y=("y", "first"), p=("p", "mean"), n_klip=("p", "size"))
+    return d.groupby("g").agg(y=("y", "first"), p=("p", "mean"), p_sd=("p", "std"), n_klip=("p", "size"))
 
 
-def _evaluasi(nama, y, p_cal, n_klip, atr):
-    u = dari_keputusan(p_cal)
-    z = np.array([tentukan_zona(p_cal[i], u[i], n_klip[i], atr) for i in range(len(y))], dtype=object)
+def _evaluasi(nama, y, p_zona, p_cal, sp, atr):
+    """p_zona: skor untuk keputusan zona (sebelum prior-odds); p_cal: skor yang ditampilkan (untuk ECE/Brier/AUC)."""
+    n_klip = sp["n_klip"].values
+    u = dari_klip(sp["p_sd"].values, n_klip)
+    z = np.array([tentukan_zona(p_zona[i], u[i], n_klip[i], atr) for i in range(len(y))], dtype=object)
     h, k, m, tb = z == "hijau", z == "kuning", z == "merah", y == 1
     return dict(
         skenario=nama, n_pasien=len(y), n_tb=int(tb.sum()), prevalensi=float(tb.mean()),
@@ -68,7 +72,7 @@ def main():
     pf_tbs_oof = fusi.predict_proba(sp_tbs_oof["p"].values, pk_tbs_oof)
     platt = Platt().fit(pf_tbs_oof, yt)
     pc_tbs = platt.predict(pf_tbs_oof)
-    atr_tbs = cari_ambang(pc_tbs, yt, u=dari_keputusan(pc_tbs))
+    atr_tbs = cari_ambang(pc_tbs, yt, u=dari_klip(sp_tbs_oof["p_sd"].values, sp_tbs_oof["n_klip"].values))
 
     m_audio = model().fit(Xt, mt["y"].values)
     m_klinis = ModelKlinis().fit(Gt, yt)
@@ -84,13 +88,11 @@ def main():
 
     pi_src, pi_tgt = float(yt.mean()), float(yz.mean())
     pc_z_prior = sesuaikan_prior(pc_z_langsung, pi_src, pi_tgt)
-    t_adj = sesuaikan_prior([atr_tbs.t_hijau, atr_tbs.t_merah], pi_src, pi_tgt)
-    atr_prior = AturanZona(float(t_adj[0]), float(t_adj[1]), atr_tbs.u_maks, atr_tbs.min_klip)
 
     hasil = [
-        _evaluasi("TBscreen (internal OOF)", yt, pc_tbs, sp_tbs_oof["n_klip"].values, atr_tbs),
-        _evaluasi("Zambia (tanpa prior-odds)", yz, pc_z_langsung, sp_zam["n_klip"].values, atr_tbs),
-        _evaluasi("Zambia (dengan prior-odds)", yz, pc_z_prior, sp_zam["n_klip"].values, atr_prior),
+        _evaluasi("TBscreen (internal OOF)", yt, pc_tbs, pc_tbs, sp_tbs_oof, atr_tbs),
+        _evaluasi("Zambia (tanpa prior-odds)", yz, pc_z_langsung, pc_z_langsung, sp_zam, atr_tbs),
+        _evaluasi("Zambia (dengan prior-odds)", yz, pc_z_langsung, pc_z_prior, sp_zam, atr_tbs),
     ]
     df = pd.DataFrame(hasil)
     print(df.round(3).to_string(index=False))

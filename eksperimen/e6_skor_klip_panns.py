@@ -19,6 +19,7 @@ from joblib import Parallel, delayed
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # akar proyek
 from e5_cek_batuk_panns import klip_dari_file, nilai_panns
 from konfigurasi.jalur import CACHE
+from praproses_audio.konstanta import VERSI_PRAPROSES
 from pemuat_data.zambia import daftar_zambia
 
 warnings.filterwarnings("ignore")
@@ -37,7 +38,8 @@ def main():
     at = AudioTagging(checkpoint_path=None, device="cpu")
 
     fl = daftar_zambia()
-    meta = pd.read_csv(os.path.join(CACHE, f"zam_a{a.ambang_db}_0_meta.csv"))
+    from konfigurasi.dataset_config import ambil_config
+    _, meta = ambil_config("zambia").muat_stat(ambang_db=a.ambang_db)
     print(f"{len(fl)} file Zambia; cache fitur: {len(meta):,} klip. Menilai dengan PANNs...", flush=True)
     t0, hasil, n_klip_file = time.time(), [], []
     for i in range(0, len(fl), a.potong):
@@ -59,7 +61,7 @@ def main():
         print(f"Urutan pasien sejajar dengan cache: {'YA' if ok else 'TIDAK!'}")
     if not ok:
         raise SystemExit("Skor tidak sejajar dengan cache fitur; tidak disimpan.")
-    sk.to_csv(os.path.join(CACHE, f"zam_panns_a{a.ambang_db}.csv"), index=False)
+    sk.to_csv(os.path.join(CACHE, f"zam_panns_a{a.ambang_db}_{VERSI_PRAPROSES}.csv"), index=False)
     print(f"Tersimpan: .cache_fitur/zam_panns_a{a.ambang_db}.csv ({time.time() - t0:.0f} dtk)")
 
 

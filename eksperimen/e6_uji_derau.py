@@ -26,7 +26,7 @@ from evaluasi.sens_spes import sens_spes
 from evaluasi.skor_pasien import skor_pasien
 from konfigurasi.dataset_config import ambil_config
 from konfigurasi.jalur import HASIL, HASIL_CSV
-from pelatihan.latih_audio import buat_model, prediksi
+from pelatihan.latih_audio import buat_model, jalur_bobot, prediksi
 from pemuat_data.dataset_torch import KlipDataset
 from pemuat_data.tbscreen import muat_tbscreen
 from pemuat_data.zambia import muat_zambia
@@ -67,7 +67,7 @@ def main():
 
     oof = np.full((len(kondisi), len(y)), np.nan)
     for k in range(int(fold.max()) + 1):
-        d = torch.load(os.path.join(HASIL, "bobot", f"{jenis}_{nama}_{tag}_lipatan{k}.pt"), weights_only=False)
+        d = torch.load(jalur_bobot(jenis, nama, tag, k), weights_only=False)
         model = buat_model(nama, jenis)
         model.load_state_dict(d["state"])
         te = np.flatnonzero(fold == k)

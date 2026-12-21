@@ -1,0 +1,471 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2023-12-26T04:59:09.567145+00:00",
+  "custom_fields": {
+    "journal:journal": {
+      "issn": "2375-2548",
+      "title": "Science Advances"
+    }
+  },
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "files": {
+    "count": 1,
+    "enabled": true,
+    "entries": {
+      "TBscreen_code.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:2ea000c8cf093d15fe443e9ac57f2c9e",
+        "ext": "zip",
+        "id": "dde2dfc0-4a0d-4e5a-8dde-d27a90d2ac1d",
+        "key": "TBscreen_code.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/10431329/files/TBscreen_code.zip/container",
+          "content": "https://zenodo.org/api/records/10431329/files/TBscreen_code.zip/content",
+          "self": "https://zenodo.org/api/records/10431329/files/TBscreen_code.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 284191050,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 284191050
+  },
+  "id": "10431329",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://zenodo.org/api/records/10431329/access",
+    "access_grants": "https://zenodo.org/api/records/10431329/access/grants",
+    "access_links": "https://zenodo.org/api/records/10431329/access/links",
+    "access_request": "https://zenodo.org/api/records/10431329/access/request",
+    "access_users": "https://zenodo.org/api/records/10431329/access/users",
+    "communities": "https://zenodo.org/api/records/10431329/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/10431329/communities-suggestions",
+    "doi": "https://doi.org/10.5281/zenodo.10431329",
+    "draft": "https://zenodo.org/api/records/10431329/draft",
+    "file_modification": "https://zenodo.org/api/records/10431329/file-modification",
+    "files": "https://zenodo.org/api/records/10431329/files",
+    "latest": "https://zenodo.org/api/records/10431329/versions/latest",
+    "latest_html": "https://zenodo.org/records/10431329/latest",
+    "media_files": "https://zenodo.org/api/records/10431329/media-files",
+    "parent": "https://zenodo.org/api/records/10431328",
+    "parent_doi": "https://doi.org/10.5281/zenodo.10431328",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10431328",
+    "parent_html": "https://zenodo.org/records/10431328",
+    "preview_html": "https://zenodo.org/records/10431329?preview=1",
+    "quota_increase": "https://zenodo.org/api/records/10431329/quota-increase",
+    "request_deletion": "https://zenodo.org/api/records/10431329/request-deletion",
+    "requests": "https://zenodo.org/api/records/10431329/requests",
+    "reserve_doi": "https://zenodo.org/api/records/10431329/draft/pids/doi",
+    "self": "https://zenodo.org/api/records/10431329",
+    "self_doi": "https://doi.org/10.5281/zenodo.10431329",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10431329",
+    "self_html": "https://zenodo.org/records/10431329",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:10431329/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:10431329/sequence/default",
+    "versions": "https://zenodo.org/api/records/10431329/versions"
+  },
+  "media_files": {
+    "count": 0,
+    "enabled": false,
+    "entries": {},
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "creators": [
+      {
+        "affiliations": [
+          {
+            "id": "00cvxb145",
+            "identifiers": [
+              {
+                "identifier": "00cvxb145",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.34477.33",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 2298 6657",
+                "scheme": "isni"
+              }
+            ],
+            "name": "University of Washington"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Sharma",
+          "given_name": "Manuja",
+          "identifiers": [
+            {
+              "identifier": "0000-0003-4404-7778",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Sharma, Manuja",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "04r1cxt79",
+            "identifiers": [
+              {
+                "identifier": "04r1cxt79",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.33058.3d",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 0155 5938",
+                "scheme": "isni"
+              }
+            ],
+            "name": "Kenya Medical Research Institute"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Nduba",
+          "given_name": "Videlis",
+          "name": "Nduba, Videlis",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "04r1cxt79",
+            "identifiers": [
+              {
+                "identifier": "04r1cxt79",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.33058.3d",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 0155 5938",
+                "scheme": "isni"
+              }
+            ],
+            "name": "Kenya Medical Research Institute"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Njagi",
+          "given_name": "Lilian N",
+          "name": "Njagi, Lilian N",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "04r1cxt79",
+            "identifiers": [
+              {
+                "identifier": "04r1cxt79",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.33058.3d",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 0155 5938",
+                "scheme": "isni"
+              }
+            ],
+            "name": "Kenya Medical Research Institute"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Murithi",
+          "given_name": "Wilfred",
+          "name": "Murithi, Wilfred",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "04r1cxt79",
+            "identifiers": [
+              {
+                "identifier": "04r1cxt79",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.33058.3d",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 0155 5938",
+                "scheme": "isni"
+              }
+            ],
+            "name": "Kenya Medical Research Institute"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Mwongera",
+          "given_name": "Zipporah",
+          "name": "Mwongera, Zipporah",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "00cvxb145",
+            "identifiers": [
+              {
+                "identifier": "00cvxb145",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.34477.33",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 2298 6657",
+                "scheme": "isni"
+              }
+            ],
+            "name": "University of Washington"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Hawn",
+          "given_name": "Thomas R.",
+          "name": "Hawn, Thomas R.",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "00cvxb145",
+            "identifiers": [
+              {
+                "identifier": "00cvxb145",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.34477.33",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 2298 6657",
+                "scheme": "isni"
+              }
+            ],
+            "name": "University of Washington"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Patel",
+          "given_name": "Shwetak N.",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-6300-4389",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Patel, Shwetak N.",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "id": "00cvxb145",
+            "identifiers": [
+              {
+                "identifier": "00cvxb145",
+                "scheme": "ror"
+              },
+              {
+                "identifier": "grid.34477.33",
+                "scheme": "grid"
+              },
+              {
+                "identifier": "0000 0001 2298 6657",
+                "scheme": "isni"
+              }
+            ],
+            "name": "University of Washington"
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Horne",
+          "given_name": "David J.",
+          "name": "Horne, David J.",
+          "type": "personal"
+        },
+        "role": {
+          "id": "researcher",
+          "title": {
+            "de": "WissenschaftlerIn",
+            "en": "Researcher"
+          }
+        }
+      }
+    ],
+    "description": "<p><strong>Abstract</strong></p>\n<p>Recent respiratory disease screening studies suggest promising performance of cough classifiers, but potential biases in model training and dataset quality preclude robust conclusions. To examine tuberculosis (TB) cough diagnostic features, we enrolled subjects with pulmonary TB (<em>N&nbsp;</em>= 149) and controls with other respiratory illnesses (<em>N&nbsp;</em>= 46) in Nairobi. We collected a dataset with 33,000 passive coughs and 1600 forced coughs in a controlled setting with similar demographics. We trained a ResNet18-based cough classifier using images of passive cough scalogram as input and obtained a fivefold cross-validation sensitivity of 0.70 (&plusmn;0.11 SD). The smartphone-based model had better performance in subjects with higher bacterial load {receiver operating characteristic&ndash;area under the curve (ROC-AUC): 0.87 [95% confidence interval (CI): 0.87 to 0.88],&nbsp;<em>P&nbsp;</em>&lt; 0.001} or lung cavities [ROC-AUC: 0.89 (95% CI: 0.88 to 0.89),&nbsp;<em>P&nbsp;</em>&lt; 0.001]. Overall, our data suggest that passive cough features distinguish TB from non-TB subjects and are associated with bacterial burden and disease severity.</p>\n<p>&nbsp;</p>\n<p><strong>Code</strong></p>\n<p>The code to generate features, load dataset, mauscript results is provided. It has following strucure:</p>\n<p>\u251c\u2500\u2500 audio_preprocessing<br>&nbsp; &nbsp; \u251c\u2500\u2500 cough_processing.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 generate_melspec.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 generate_vggish.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 generate_wavelet.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 generate_waveletImages.py<br>&nbsp; &nbsp; \u2514\u2500\u2500 wavelet_to_image_params<br>\u251c\u2500\u2500 dataset_loaders<br>&nbsp; &nbsp; \u251c\u2500\u2500 datasetload_spectralfeatures.py<br>&nbsp; &nbsp; \u2514\u2500\u2500 datasetload_waveletImage.py<br>\u251c\u2500\u2500 Figures<br>&nbsp; &nbsp; \u251c\u2500\u2500 datacsv<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 folds<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 result_baseline<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 result_scalogram<br>&nbsp; &nbsp; &nbsp; &nbsp; \u2514\u2500\u2500 result_tb_multiclass<br>&nbsp; &nbsp; \u251c\u2500\u2500 R_scripts<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 ci_bootstrap.R<br>&nbsp; &nbsp; &nbsp; &nbsp; \u2514\u2500\u2500 ROC_CI.R<br>&nbsp; &nbsp; \u251c\u2500\u2500 Binary_model_metrics.ipynb<br>&nbsp; &nbsp; \u251c\u2500\u2500 Fig2_coughCounts.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 Fig4_ROC.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 SupplementalFig2_ROC.ipynb<br>&nbsp; &nbsp; \u251c\u2500\u2500 SupplementalFig3a.ipynb<br>&nbsp; &nbsp; \u251c\u2500\u2500 SupplementalFig3b.ipynb<br>&nbsp; &nbsp; \u2514\u2500\u2500 SupplementalFig3c.ipynb<br>\u251c\u2500\u2500 train_scripts<br>&nbsp; &nbsp; \u251c\u2500\u2500 earlystopping.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 prediction.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 train_tb.py<br>&nbsp; &nbsp; \u2514\u2500\u2500 train_tb_multiclass.py<br>\u251c\u2500\u2500 utils<br>&nbsp; &nbsp; \u251c\u2500\u2500 audioset<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 mel_features.py<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 vggish_input.py<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 vggish_params.py<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 vggish_postprocess.py<br>&nbsp; &nbsp; &nbsp; &nbsp; \u2514\u2500\u2500 vggish_slim.py<br>&nbsp; &nbsp; \u251c\u2500\u2500 model<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 Modelresnet.py<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 pytorch_vggish.pth<br>&nbsp; &nbsp; &nbsp; &nbsp; \u2514\u2500\u2500 vggish.py<br>&nbsp; &nbsp; \u2514\u2500\u2500 TB_multiclass_foldsGen.ipynb &nbsp; &nbsp;<br>\u251c\u2500\u2500 predict_k_fold_scalogram.py<br>\u251c\u2500\u2500 train_k_fold_scalogram.py<br>\u251c\u2500\u2500 train_k_fold_scalogram_multiclass.py<br>\u251c\u2500\u2500 train_k_fold_mspec.py<br>\u251c\u2500\u2500 train_k_fold_vggish.py<br>\u251c\u2500\u2500 requirements<br>\u2514\u2500\u2500 README.md<br>&nbsp; &nbsp;&nbsp;</p>\n<p><br>Files in audio_preprocessing folder are used to clean dataset and generate various spectral features. Files in Scalogram_numpy provided in the Nairobi dataset can be converted to images using generate_waveletImages.py.&nbsp;</p>\n<p>Script to load and transform dataset is provided in dataset_loaders</p>\n<p>Figures folder contains csv files of various results and fold specific dataset csvs. It additionally contains scripts and notebooks to generate manuscript results.</p>\n<p>Some of the analysis (95% CI interval, comparing ROCs) were perfomed in R and the scripts are available in R_scripts folder.</p>\n<p>Train scripts contains functions to support training and validation.</p>\n<p>&nbsp;</p>\n<p><strong>Dataset</strong></p>\n<p>The accompanying dataset can be downloaded using the link: https://dataset.cs.washington.edu/shwetak/TBscreen_Dataset.zip</p>\n<p>Download size: 395.4 GB<strong>.</strong>&nbsp;</p>\n<p>The dataset consists of two sets of cough - passive (natural) coughs and forced (voluntary) coughs. Coughs have been recorded using three devices: smartphone(pixel), boundary microphone(codec), and high end condenser microphone (yeti). Audio files were annotated by human annotators at the University of Washington using Audacity software. Coughs with background noise such as fan, door, speech, or other respiratory sounds like a sneeze or clearing of nose/throat were discarded. Each cough sound was processed to have a fixed length of 1 second and stored as wave file. Recordings greater than a second were divided into multiple audio files and audios with length less than 1 second were centered and padded with zeroes to make them one second long. Scalograms are generated using complex Morlet transform. Mel spectrogram features are generated using Pytorch's torchaudio and additionally using vggish embeddings. These features are stored as numpy files. Some cough audio files have been removed based on subject consent. Cough features of all the coughs are shared. Metadata.csv contains subject details, symptoms reported by subjects, and various test results related to TB. Column names and associated key is provided in Dataset_key.csv. Passive_coughs.csv and Forced_coughs.csv contains path to files in Passive coughs and Forced coughs along with subject metadata. Raw audio (.wav) files exist only for rows that have Permission_sound =='yes'. The downloaded folder expands to following structure on unzipping:</p>\n<p>\u251c\u2500\u2500 Forced_Coughs<br>&nbsp; &nbsp; \u251c\u2500\u2500 Audio_files<br>&nbsp; &nbsp; \u251c\u2500\u2500 Scalogram_numpy<br>&nbsp; &nbsp; \u251c\u2500\u2500 Melspectrogram_numpy<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 Vggish_embeddings<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 pytorch_embeddings<br>&nbsp; &nbsp; \u2514\u2500\u2500 Forced_coughs.csv<br>\u251c\u2500\u2500 Passive Coughs<br>&nbsp; &nbsp; \u251c\u2500\u2500 Audio_files<br>&nbsp; &nbsp; \u251c\u2500\u2500 Scalogram_numpy<br>&nbsp; &nbsp; \u251c\u2500\u2500 Melspectrogram_numpy<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 Vggish_embeddings<br>&nbsp; &nbsp; &nbsp; &nbsp; \u251c\u2500\u2500 pytorch_embeddings<br>&nbsp; &nbsp; \u2514\u2500\u2500 Passive_coughs.csv<br>\u251c\u2500\u2500 Metadata.csv<br>\u251c\u2500\u2500 Dataset_key.csv<br>\u2514\u2500\u2500 README.md<br>&nbsp; &nbsp;&nbsp;</p>\n<p>&nbsp;</p>\n<p><strong>Citation</strong></p>\n<p>Cite \"Sharma et. al. TBscreen: A Passive Cough Classifier for Tuberculosis Screening with a Controlled Dataset. Science Advances. 2024\" for any use of code or dataset.</p>",
+    "publication_date": "2024-01-03",
+    "publisher": "Zenodo",
+    "resource_type": {
+      "id": "publication-softwaredocumentation",
+      "title": {
+        "de": "Softwaredokumentation",
+        "en": "Software documentation"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "id": "cc-by-4.0",
+        "props": {
+          "scheme": "spdx",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+        },
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        }
+      }
+    ],
+    "title": "TBscreen: A Passive Cough Classifier for Tuberculosis Screening with a Controlled Dataset",
+    "version": "1.0.0"
+  },
+  "parent": {
+    "access": {
+      "owned_by": {
+        "user": "1040354"
+      },
+      "settings": {
+        "accept_conditions_text": null,
+        "allow_guest_requests": false,
+        "allow_user_requests": false,
+        "secret_link_expiration": 0
+      }
+    },
+    "communities": {},
+    "id": "10431328",
+    "pids": {
+      "doi": {
+        "client": "datacite",
+        "identifier": "10.5281/zenodo.10431328",
+        "provider": "datacite"
+      }
+    }
+  },
+  "pids": {
+    "doi": {
+      "client": "datacite",
+      "identifier": "10.5281/zenodo.10431329",
+      "provider": "datacite"
+    },
+    "oai": {
+      "identifier": "oai:zenodo.org:10431329",
+      "provider": "oai"
+    }
+  },
+  "revision_id": 10,
+  "stats": {
+    "all_versions": {
+      "data_volume": 158294414850.0,
+      "downloads": 557,
+      "unique_downloads": 434,
+      "unique_views": 2791,
+      "views": 3162
+    },
+    "this_version": {
+      "data_volume": 158294414850.0,
+      "downloads": 557,
+      "unique_downloads": 434,
+      "unique_views": 2791,
+      "views": 3162
+    }
+  },
+  "status": "published",
+  "swh": {},
+  "updated": "2026-09-19T22:48:21.256162+00:00",
+  "versions": {
+    "index": 1,
+    "is_latest": true
+  }
+}

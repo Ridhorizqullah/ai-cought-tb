@@ -1,21 +1,21 @@
 {
-  "dataset": "tbscreen",
+  "dataset": "zambia",
   "sumber_audio": "hgb",
-  "prevalensi_sumber": 0.7073170731707317,
+  "prevalensi_sumber": 0.16483516483516483,
   "kalibrasi": {
     "metode": "platt",
-    "a": 0.9910212170093475,
-    "b": 0.8723845919866167
+    "a": 1.0639761101884315,
+    "b": -1.6027487551949997
   },
   "aturan": {
-    "t_hijau": 0.49983669254457386,
-    "t_merah": 0.7131371057754952,
-    "u_maks": 0.9502739527026921,
+    "t_hijau": 0.07775292904537758,
+    "t_merah": 0.1701920444487633,
+    "u_maks": 0.0226889460191123,
     "min_klip": 5
   },
   "conformal_alpha10": [
-    0.26702195769291937,
-    0.7329780423070806
+    0.34082898997902666,
+    0.6591710100209733
   ],
-  "catatan": "Ambang fit penuh pada 123 pasien tbscreen (bukan estimasi kinerja)."
+  "catatan": "Ambang fit penuh pada 364 pasien zambia (bukan estimasi kinerja)."
 }

@@ -35,3 +35,7 @@ _lama/
 .env
 .env.*
 !.env.example
+
+# Node / Expo
+node_modules/
+.expo/

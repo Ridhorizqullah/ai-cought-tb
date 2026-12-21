@@ -3,9 +3,12 @@ import numpy as np
 
 
 def dari_klip(p_sd, n_klip):
-    """Galat baku rata-rata skor atas klip batuk: sebaran antar klip / akar jumlah klip. 0 klip -> tak hingga."""
+    """Galat baku rata-rata skor atas klip batuk: sebaran antar klip / akar jumlah klip.
+
+    0 atau 1 klip -> tak hingga (sebaran tidak bisa diukur), jadi pasien itu otomatis masuk Kuning.
+    """
     p_sd, n = np.asarray(p_sd, float), np.asarray(n_klip, float)
-    return np.where(n > 0, p_sd / np.sqrt(np.maximum(n, 1)), np.inf)
+    return np.where(n > 1, p_sd / np.sqrt(np.maximum(n, 1)), np.inf)
 
 
 def dari_ensemble(P):

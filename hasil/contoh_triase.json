@@ -1,56 +1,104 @@
 {
   "hijau": {
-    "pasien": "PID_110A_now_C",
+    "pasien": "01-399-0825",
     "label_sebenarnya": "non-TB",
-    "skor_persen": 47.4,
-    "ketidakpastian_persen": 94.9,
+    "skor_persen": 4.0,
+    "ketidakpastian_persen": 1.3,
     "zona": "hijau",
     "saran": "Risiko rendah. Pantau mandiri; periksa ke fasilitas kesehatan bila gejala bertahan atau memburuk.",
     "segmen_batuk": {
-      "n_segmen": 1,
-      "total_detik": 0.51,
+      "n_segmen": 5,
+      "total_detik": 2.96,
       "rentang_detik": [
         [
-          0.26,
-          0.77
+          1.9,
+          2.71
+        ],
+        [
+          2.73,
+          3.08
+        ],
+        [
+          3.17,
+          4.05
+        ],
+        [
+          4.08,
+          4.21
+        ],
+        [
+          4.26,
+          5.05
         ]
       ]
     },
     "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
   },
   "kuning": {
-    "pasien": "PID_108A",
-    "label_sebenarnya": "TB",
-    "skor_persen": 60.8,
-    "ketidakpastian_persen": 78.3,
+    "pasien": "01-399-0812",
+    "label_sebenarnya": "non-TB",
+    "skor_persen": 10.2,
+    "ketidakpastian_persen": 1.6,
     "zona": "kuning",
     "saran": "Hasil belum pasti. Ulangi rekaman di tempat yang lebih tenang atau konsultasikan ke petugas kesehatan.",
     "segmen_batuk": {
-      "n_segmen": 1,
-      "total_detik": 0.73,
+      "n_segmen": 5,
+      "total_detik": 3.62,
       "rentang_detik": [
         [
-          0.08,
-          0.81
+          0.0,
+          0.28
+        ],
+        [
+          6.09,
+          6.67
+        ],
+        [
+          6.72,
+          7.72
+        ],
+        [
+          7.72,
+          8.48
+        ],
+        [
+          8.64,
+          9.64
         ]
       ]
     },
     "penafian": "Alat bantu triase awal, bukan diagnosis. Keputusan klinis tetap pada tenaga kesehatan."
   },
   "merah": {
-    "pasien": "PID_10A",
+    "pasien": "01-399-0231",
     "label_sebenarnya": "TB",
-    "skor_persen": 93.3,
-    "ketidakpastian_persen": 13.4,
+    "skor_persen": 43.4,
+    "ketidakpastian_persen": 4.7,
     "zona": "merah",
     "saran": "Risiko tinggi. Prioritaskan tes konfirmasi (BTA/GeneXpert) di fasilitas kesehatan.",
     "segmen_batuk": {
-      "n_segmen": 1,
-      "total_detik": 0.77,
+      "n_segmen": 5,
+      "total_detik": 2.42,
       "rentang_detik": [
         [
-          0.06,
-          0.83
+          0.0,
+          0.27
+        ],
+        [
+          4.54,
+          5.28
+        ],
+        [
+          5.48,
+          5.88
+        ],
+        [
+          9.62,
+          10.12
+        ],
+        [
+          18.01,
+          18.52
         ]
       ]
     },

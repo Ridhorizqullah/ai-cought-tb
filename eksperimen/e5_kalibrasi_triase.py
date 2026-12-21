@@ -10,7 +10,7 @@ Langkah:
      Hijau: skor < t_hijau (t_hijau menjaring >= 90% TB di data kalibrasi); Merah: skor >= t_merah (paling banyak 30% non-TB);
      Kuning: di antaranya, atau klip < 5, atau ketidakpastian (galat baku skor atas klip) di atas persentil ke-95.
   3. Kesalahan rujukan: keputusan biner (rujuk bila skor >= t_hijau) vs 3 zona (Kuning ditunda: rekam ulang/konsultasi).
-Ketidakpastian dihitung dari sebaran antar klip milik pasien (leak-free). Sebaran antar 5 model lipatan baru bermakna saat
+Ketidakpastian = dari_klip: sebaran skor antar klip / akar jumlah klip (1 klip -> tak hingga -> Kuning). Sebaran antar 5 model lipatan baru bermakna saat
 aplikasi menjalankan kelimanya (triase/ketidakpastian.dari_ensemble).
 Keluaran: hasil/csv/progres8_kalibrasi.csv, progres8_zona.csv, hasil/android/triase.json, hasil/contoh_triase.json
 """
@@ -30,7 +30,7 @@ from evaluasi.auc import auc
 from konfigurasi.jalur import HASIL, HASIL_CSV
 from triase.aturan_zona import AturanZona, cari_ambang, keluaran_triase, tentukan_zona
 from triase.kalibrasi import METODE, brier, ece, kalibrasi_oof, sesuaikan_prior
-from triase.ketidakpastian import conformal_ambang, dari_keputusan
+from triase.ketidakpastian import conformal_ambang, dari_klip
 
 warnings.filterwarnings("ignore")
 
@@ -64,6 +64,7 @@ def main():
     print(f"Dataset: {cfg.nama} | Sumber audio: {sumber} | {len(d)} pasien (TB={y.sum()})\n")
 
     lip = cfg.peta_lipatan().reindex(d["grup"].values).values
+    u = dari_klip(d["p_sd"].values, d["n_klip"].values)       # per pasien, tidak bergantung label -> bebas bocor
 
     # ---- 1. kalibrasi (memakai lipatan pasien yang sama dengan model tingkat 1)
     kal = []
@@ -86,7 +87,7 @@ def main():
             kal_f = METODE[a.metode]().fit(p[tr], y[tr])
             pc_tr, pc_te = kal_f.predict(p[tr]), kal_f.predict(p[te])
             pc_oof[te] = pc_te
-            u_tr, u_te = dari_keputusan(pc_tr), dari_keputusan(pc_te)
+            u_tr, u_te = u[tr], u[te]
             atr = cari_ambang(pc_tr, y[tr], u=u_tr)
             cp_lo, cp_hi = conformal_ambang(pc_tr, y[tr], alpha=0.10)
             atr_cp = AturanZona(cp_lo, cp_hi)
@@ -121,7 +122,7 @@ def main():
     pf = skor["fusi"]
     kalib = METODE[a.metode]().fit(pf, y)
     pc = kalib.predict(pf)
-    u_fusi = dari_keputusan(pc)
+    u_fusi = u
     aturan = cari_ambang(pc, y, u=u_fusi)
     cp_bawah, cp_atas = conformal_ambang(pc, y, alpha=0.10)
     pi_src = float(y.mean())

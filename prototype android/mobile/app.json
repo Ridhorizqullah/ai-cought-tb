@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "TriaBatuk",
+    "slug": "triabatuk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "id.triabatuk.app",
+      "permissions": ["RECORD_AUDIO"]
+    }
+  }
+}

@@ -1,12 +1,23 @@
 {
   "expo": {
     "name": "TriaBatuk",
-    "slug": "triabatuk",
+    "slug": "ai-cought",
     "version": "1.0.0",
     "orientation": "portrait",
     "android": {
       "package": "id.triabatuk.app",
-      "permissions": ["RECORD_AUDIO"]
-    }
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1615413f-06c1-480e-b286-522c139a2603"
+      }
+    },
+    "owner": "suddensaes-team",
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }

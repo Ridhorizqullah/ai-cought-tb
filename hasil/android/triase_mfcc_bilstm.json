@@ -1,0 +1,21 @@
+{
+  "dataset": "zambia",
+  "sumber_audio": "mfcc_bilstm",
+  "prevalensi_sumber": 0.16483516483516483,
+  "kalibrasi": {
+    "metode": "platt",
+    "a": 0.8588034946341392,
+    "b": -1.5686608624565774
+  },
+  "aturan": {
+    "t_hijau": 0.06325057587636852,
+    "t_merah": 0.1621783821982416,
+    "u_maks": 0.0286458706360139,
+    "min_klip": 5
+  },
+  "conformal_alpha10": [
+    0.34082898997902666,
+    0.6591710100209733
+  ],
+  "catatan": "Ambang fit penuh pada 364 pasien zambia (bukan estimasi kinerja)."
+}

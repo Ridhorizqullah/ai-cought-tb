@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { Audio } from "expo-av";
 import { StatusBar } from "expo-status-bar";
@@ -8,8 +8,8 @@ import { kirimTriase } from "./src/api";
 import { GEJALA_BINER, WARNA, ZONA_STYLE } from "./src/theme";
 
 const GEJALA_AWAL = {
-  coughdur: 2,
-  cough_productive: 1,
+  coughdur: 1,
+  cough_productive: 0,
   haemoptysis: 0,
   chestpain: 0,
   shortbreath: 0,
@@ -42,6 +42,18 @@ export default function App() {
   const [hasil, setHasil] = useState(null);
   const [error, setError] = useState("");
   const [rekap, setRekap] = useState({ total: 0, hijau: 0, kuning: 0, merah: 0 });
+  const recordingRef = useRef(null);
+  const recBusyRef = useRef(false);
+
+  useEffect(() => {
+    recordingRef.current = recording;
+  }, [recording]);
+
+  useEffect(() => {
+    return () => {
+      recordingRef.current?.stopAndUnloadAsync().catch(() => {});
+    };
+  }, []);
 
   useEffect(() => {
     if (!recording) return;
@@ -49,25 +61,54 @@ export default function App() {
     return () => clearInterval(id);
   }, [recording]);
 
+  async function hentikanRekamanAktif() {
+    const aktif = recordingRef.current;
+    if (!aktif) return;
+    recordingRef.current = null;
+    setRecording(null);
+    try {
+      await aktif.stopAndUnloadAsync();
+      setAudioUri(aktif.getURI());
+    } catch {
+      // Abaikan jika rekaman sudah berhenti saat unmount/pindah layar
+    }
+  }
+
+  async function pindahLayar(tujuan) {
+    if (tujuan !== "record" && recordingRef.current) {
+      await hentikanRekamanAktif();
+    }
+    setLayar(tujuan);
+  }
+
   async function toggleRekam() {
+    if (recBusyRef.current) return;
+    recBusyRef.current = true;
     setError("");
-    if (recording) {
-      await recording.stopAndUnloadAsync();
-      setAudioUri(recording.getURI());
+    try {
+      if (recording) {
+        await recording.stopAndUnloadAsync();
+        setAudioUri(recording.getURI());
+        setRecording(null);
+        return;
+      }
+      const perm = await Audio.requestPermissionsAsync();
+      if (!perm.granted) {
+        setError("Izin mikrofon diperlukan untuk merekam batuk.");
+        return;
+      }
+      await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
+      const { recording: rec } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
+      setAudioUri(null);
+      setHasil(null);
+      setDetik(0);
+      setRecording(rec);
+    } catch (e) {
       setRecording(null);
-      return;
+      setError(e?.message || "Gagal mengakses mikrofon.");
+    } finally {
+      recBusyRef.current = false;
     }
-    const perm = await Audio.requestPermissionsAsync();
-    if (!perm.granted) {
-      setError("Izin mikrofon diperlukan untuk merekam batuk.");
-      return;
-    }
-    await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
-    const { recording: rec } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
-    setAudioUri(null);
-    setHasil(null);
-    setDetik(0);
-    setRecording(rec);
   }
 
   async function jalankanTriase() {
@@ -76,7 +117,12 @@ export default function App() {
     try {
       const data = await kirimTriase(audioUri, gejala);
       setHasil(data);
-      setRekap((r) => ({ ...r, total: r.total + 1, [data.zona]: r[data.zona] + 1 }));
+      const zona = data?.zona;
+      setRekap((r) => ({
+        ...r,
+        total: r.total + 1,
+        ...(zona && Object.prototype.hasOwnProperty.call(r, zona) ? { [zona]: r[zona] + 1 } : {}),
+      }));
     } catch (e) {
       setError(e.message || "Terjadi kesalahan jaringan.");
     } finally {
@@ -139,9 +185,9 @@ export default function App() {
           </View>
         </ScrollView>
         <View style={s.bottomBar}>
-          <Pressable onPress={() => setLayar("home")}><Text style={s.navTxt}>Beranda</Text></Pressable>
-          <Pressable onPress={() => setLayar("record")}><Text style={[s.navTxt, { color: WARNA.cyan }]}>Rekam</Text></Pressable>
-          <Pressable onPress={() => setLayar("triage")}><Text style={s.navTxt}>Triase</Text></Pressable>
+          <Pressable onPress={() => pindahLayar("home")}><Text style={s.navTxt}>Beranda</Text></Pressable>
+          <Pressable onPress={() => pindahLayar("record")}><Text style={[s.navTxt, { color: WARNA.cyan }]}>Rekam</Text></Pressable>
+          <Pressable onPress={() => pindahLayar("triage")}><Text style={s.navTxt}>Triase</Text></Pressable>
         </View>
       </SafeAreaView>
     );

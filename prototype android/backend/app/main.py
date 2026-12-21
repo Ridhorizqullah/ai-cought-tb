@@ -27,12 +27,23 @@ def _sig(x):
     return 1.0 / (1.0 + np.exp(-np.clip(x, -40.0, 40.0)))
 
 
+def _logit(p, eps=1e-4):
+    p = float(np.clip(p, eps, 1.0 - eps))
+    return float(np.log(p / (1.0 - p)))
+
+
 def _muat_aset(model_dir):
     with open(os.path.join(model_dir, "praproses.json"), encoding="utf-8") as f:
         prap = json.load(f)
-    with open(os.path.join(model_dir, "fusi.json"), encoding="utf-8") as f:
+    fusi_path = os.path.join(model_dir, "fusi_mfcc_bilstm.json")
+    if not os.path.exists(fusi_path):
+        fusi_path = os.path.join(model_dir, "fusi.json")
+    with open(fusi_path, encoding="utf-8") as f:
         fusi = json.load(f)
-    with open(os.path.join(model_dir, "triase.json"), encoding="utf-8") as f:
+    triase_path = os.path.join(model_dir, "triase_mfcc_bilstm.json")
+    if not os.path.exists(triase_path):
+        triase_path = os.path.join(model_dir, "triase.json")
+    with open(triase_path, encoding="utf-8") as f:
         triase = json.load(f)
 
     folds = []
@@ -60,6 +71,19 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="TriaBatuk API", version="1.0.0", lifespan=lifespan)
 
 
+def _ffmpeg_16k(src, dst, msg):
+    try:
+        res = subprocess.run(
+            ["ffmpeg", "-y", "-i", src, "-ac", "1", "-ar", str(SR), dst],
+            capture_output=True,
+            timeout=20,
+        )
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": msg}) from exc
+    if res.returncode != 0:
+        raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": msg})
+
+
 def _baca_wav_16k(raw_bytes, ext):
     with tempfile.TemporaryDirectory() as td:
         src = os.path.join(td, f"in{ext}")
@@ -67,26 +91,20 @@ def _baca_wav_16k(raw_bytes, ext):
         with open(src, "wb") as f:
             f.write(raw_bytes)
         if ext != ".wav":
-            res = subprocess.run(
-                ["ffmpeg", "-y", "-i", src, "-ac", "1", "-ar", str(SR), dst],
-                capture_output=True,
-                timeout=20,
-            )
-            if res.returncode != 0:
-                raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": "Audio gagal dikonversi."})
+            _ffmpeg_16k(src, dst, "Audio gagal dikonversi.")
             src = dst
-        x, sr = sf.read(src, dtype="float32", always_2d=False)
+        try:
+            x, sr = sf.read(src, dtype="float32", always_2d=False)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": "File audio tidak valid."}) from exc
         if x.ndim > 1:
             x = x.mean(axis=1)
         if sr != SR:
-            res = subprocess.run(
-                ["ffmpeg", "-y", "-i", src, "-ac", "1", "-ar", str(SR), dst],
-                capture_output=True,
-                timeout=20,
-            )
-            if res.returncode != 0:
-                raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": "Sample rate audio tidak valid."})
-            x, _ = sf.read(dst, dtype="float32", always_2d=False)
+            _ffmpeg_16k(src, dst, "Sample rate audio tidak valid.")
+            try:
+                x, _ = sf.read(dst, dtype="float32", always_2d=False)
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail={"code": "INVALID_AUDIO", "message": "Sample rate audio tidak valid."}) from exc
         return x
 
 
@@ -109,7 +127,6 @@ def _infer_audio(klip_list):
 
 
 def _skor_fusi_dan_kalibrasi(p_audio, gejala):
-    # shortcut: koefisien fusi.json & triase.json saat ini memakai fit sumber_audio="hgb"; perbarui jika sudah refit khusus mfcc_bilstm
     kl = STATE["fusi"]["klinis"]
     fu = STATE["fusi"]["fusi"]
     kal = STATE["triase"]["kalibrasi"]
@@ -117,10 +134,10 @@ def _skor_fusi_dan_kalibrasi(p_audio, gejala):
     x = np.array([gejala[k] for k in kl["kolom"]], dtype=np.float64)
     xz = (x - np.array(kl["rata"])) / np.array(kl["simpangan"])
     p_klinis = float(_sig(np.dot(xz, np.array(kl["koef"])) + kl["intersep"]))
-    logit_fusi = fu["koef_audio"] * p_audio + fu["koef_klinis"] * p_klinis + fu["intersep"]
+    # Fusi di model/fusi.py memakai logit(p_audio) dan logit(p_klinis), bukan probabilitas mentah
+    logit_fusi = fu["koef_audio"] * _logit(p_audio) + fu["koef_klinis"] * _logit(p_klinis) + fu["intersep"]
     p_fusi = float(_sig(logit_fusi))
-    p_fusi_clip = float(np.clip(p_fusi, 1e-6, 1.0 - 1e-6))
-    logit_cal = kal["a"] * np.log(p_fusi_clip / (1.0 - p_fusi_clip)) + kal["b"]
+    logit_cal = kal["a"] * _logit(p_fusi) + kal["b"]
     return float(_sig(logit_cal))
 
 
